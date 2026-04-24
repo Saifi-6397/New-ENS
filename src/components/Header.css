@@ -1,0 +1,119 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 30px 40px;
+  transition: all 0.3s ease-in-out;
+  /* Make header itself transparent, we'll style the container to look like the design */
+  background-color: transparent;
+}
+
+.header-shrunk {
+  padding: 10px 40px;
+  background-color: rgba(0, 0, 0, 0.85); /* Add solid background when scrolled */
+  backdrop-filter: blur(10px);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Logo */
+.logo-container {
+  flex-shrink: 0;
+}
+
+.logo-circle {
+  width: 60px;
+  height: 60px;
+  background-color: #f97316; /* Orange-500 */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.header-shrunk .logo-circle {
+  width: 45px;
+  height: 45px;
+}
+
+.logo-text {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  font-family: serif;
+  font-style: italic;
+  letter-spacing: -1px;
+}
+
+.header-shrunk .logo-text {
+  font-size: 18px;
+}
+
+/* Navigation */
+.nav-container {
+  background-color: rgba(30, 30, 35, 0.8);
+  border-radius: 40px;
+  padding: 10px 30px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.nav-links li a {
+  color: #d1d5db; /* Gray-300 */
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  font-family: sans-serif;
+}
+
+.nav-links li a:hover {
+  color: white;
+}
+
+/* CTA Button */
+.cta-button {
+  background-color: #f97316; /* Orange-500 */
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-family: sans-serif;
+}
+
+.cta-button:hover {
+  background-color: #ea580c; /* Orange-600 */
+  transform: translateY(-1px);
+}
+
+.header-shrunk .cta-button {
+  padding: 10px 20px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-container {
+    display: none; /* Hide on smaller screens for simplicity, or implement hamburger */
+  }
+}

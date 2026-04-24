@@ -1,12 +1,19 @@
-
 import './App.css'
-import EnsProud from './pages/EnsProud'
+import Header from './components/Header'
+import HeroSection from './pages/HeroSection'
+import AiSolutions from './pages/AiSolutions'
+import Brand from './pages/Brand'
+// import EnsProud from './pages/EnsProud'
 
 function App() {
 
   return (
     <>
-      <EnsProud />
+      <Header />
+      <HeroSection />
+      <AiSolutions />
+      <Brand />
+      {/* <EnsProud /> */}
     </>
   )
 }
