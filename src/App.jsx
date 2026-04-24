@@ -1,6 +1,9 @@
-
 import './App.css'
-import EnsProud from './pages/EnsProud.jsx';
+import Header from './components/Header'
+import HeroSection from './pages/HeroSection'
+import AiSolutions from './pages/AiSolutions'
+import Brand from './pages/Brand'
+// import EnsProud from './pages/EnsProud.jsx';
 import ServiceSection from './pages/serviceSection.jsx';  
 import MoreProjects from './pages/projects.jsx';
 import AISection from './pages/BusinessSolution.jsx';
@@ -13,7 +16,11 @@ function App() {
 
   return (
     <>
-      <EnsProud />
+      <Header />
+      <HeroSection />
+      <AiSolutions />
+      <Brand />
+      {/* <EnsProud /> */}
       <ServiceSection />
       <MoreProjects />
       <AISection />
