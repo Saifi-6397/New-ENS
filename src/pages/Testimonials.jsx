@@ -106,7 +106,7 @@ const CompanyLogo = ({ company, color }) => {
 
 /* ── Single review card ── */
 const ReviewCard = ({ review, index }) => (
-  <div className="w-[400px] shrink-0 mx-3 flex flex-col gap-4">
+  <div className="w-[400px] shrink-0 mx-3 flex flex-col gap-4 cursor-pointer">
     {/* Card body */}
     <div className="bg-[#080808] border border-[#1e1e1e] rounded-[20px] p-8 min-h-[290px] flex flex-col shadow-sm">
       <Stars />
@@ -165,13 +165,7 @@ export default function Testimonials() {
         <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#111111] to-transparent z-10 pointer-events-none" />
 
         {/* Marquee */}
-        <div
-          className="flex"
-          style={{
-            animation: "scrollMarquee 40s linear infinite",
-            width: "max-content",
-          }}
-        >
+        <div className="flex w-max marquee-track">
           {/* Render reviews twice for seamless loop */}
           {[...reviews, ...reviews].map((review, i) => (
             <ReviewCard key={i} review={review} index={i % reviews.length} />
@@ -184,6 +178,12 @@ export default function Testimonials() {
         @keyframes scrollMarquee {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+          animation: scrollMarquee 40s linear infinite;
+        }
+        .marquee-track:hover {
+          animation-play-state: paused;
         }
       `}</style>
     </section>

@@ -1,11 +1,18 @@
+import image11 from '../assets/image 11.png';
+import image12 from '../assets/image 12.png';
+import image13 from '../assets/image 13.png';
+
+
+
 export default function MoreProjects() {
   const images = [
-    "/images/b1.png",
-    "/images/b2.png",
-    "/images/b3.png",
-    "/images/b4.png",
-    "/images/b5.png",
-    "/images/b6.png",
+    image11,
+    image12,
+    image13,
+    image11,
+    image12,
+    image13,
+  
   ];
 
   return (

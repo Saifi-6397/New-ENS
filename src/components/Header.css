@@ -41,9 +41,13 @@
 
 /* Navigation */
 .nav-container {
+  width: 897px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: rgba(30, 30, 35, 0.8);
   border-radius: 40px;
-  padding: 10px 30px;
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -53,16 +57,16 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 30px;
+  gap: 40px; /* Increased gap to fill the wider container */
 }
 
 .nav-links li a {
-  color: #d1d5db; /* Gray-300 */
+  color: #d1d5db;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 16px; /* Slightly larger text */
   font-weight: 500;
   transition: color 0.2s ease;
-  font-family: sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .nav-links li a:hover {
@@ -71,25 +75,37 @@
 
 /* CTA Button */
 .cta-button {
-  background-color: #f97316; /* Orange-500 */
+  background-color: #f97316;
   color: white;
   border: none;
-  border-radius: 30px;
-  padding: 12px 24px;
-  font-size: 14px;
+  border-radius: 40px;
+  height: 64px; /* Matching height with nav */
+  padding: 0 32px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  font-family: sans-serif;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cta-button:hover {
-  background-color: #ea580c; /* Orange-600 */
-  transform: translateY(-1px);
+  background-color: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+.header-shrunk .nav-container {
+  height: 50px;
+  width: 800px;
 }
 
 .header-shrunk .cta-button {
-  padding: 10px 20px;
+  height: 50px;
+  padding: 0 24px;
+  font-size: 14px;
 }
 
 /* Responsive */
