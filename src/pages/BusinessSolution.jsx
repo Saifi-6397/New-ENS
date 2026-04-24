@@ -1,0 +1,172 @@
+import { useEffect, useState } from "react";
+
+const cards = [
+    {
+        title: "Build & Integrate",
+        desc: "From Shopify and ONDC to AI chatbots, Power BI, and cloud solutions—we engineer scalable systems tailored to your needs.",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
+                <circle cx="32" cy="32" r="32" fill="#E8850C" />
+                <circle cx="32" cy="22" r="6" fill="white" />
+                <ellipse cx="32" cy="38" rx="10" ry="7" fill="white" />
+                <circle cx="18" cy="26" r="4.5" fill="white" />
+                <ellipse cx="18" cy="39" rx="7" ry="5" fill="white" />
+                <circle cx="46" cy="26" r="4.5" fill="white" />
+                <ellipse cx="46" cy="39" rx="7" ry="5" fill="white" />
+            </svg>
+        ),
+    },
+    {
+        title: "AI Automation",
+        desc: "Automate workflows using smart AI tools, machine learning models, and intelligent systems—reduce manual effort and boost productivity.",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
+                <circle cx="32" cy="32" r="32" fill="#E8850C" />
+                <rect x="20" y="18" width="24" height="20" rx="3" stroke="white" strokeWidth="2.5" fill="none" />
+                <path d="M28 42v4M36 42v4M24 46h16" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+                <circle cx="32" cy="28" r="5" stroke="white" strokeWidth="2" fill="none" />
+                <path d="M32 25v3l2 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+        ),
+    },
+    {
+        title: "Cloud Solutions",
+        desc: "Deploy scalable and secure cloud infrastructure for your business. From AWS to Azure, we build resilient architectures.",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
+                <circle cx="32" cy="32" r="32" fill="#E8850C" />
+                <path d="M22 38a8 8 0 0115.5-3A6 6 0 0144 38H22z" fill="white" />
+                <rect x="26" y="42" width="12" height="2" rx="1" fill="white" />
+                <rect x="28" y="46" width="8" height="2" rx="1" fill="white" />
+            </svg>
+        ),
+    },
+    {
+        title: "Data Analytics",
+        desc: "Leverage data insights using Power BI and advanced analytics tools. Transform raw data into actionable business intelligence.",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
+                <circle cx="32" cy="32" r="32" fill="#E8850C" />
+                <rect x="20" y="36" width="6" height="10" rx="1" fill="white" />
+                <rect x="29" y="28" width="6" height="18" rx="1" fill="white" />
+                <rect x="38" y="22" width="6" height="24" rx="1" fill="white" />
+            </svg>
+        ),
+    },
+];
+
+const stats = [
+    { number: "3,400+", label: "Happy Clients" },
+    { number: "45+", label: "Global Expansion" },
+    { number: "35+", label: "Agency Alliance" },
+    { number: "9 +Year", label: "Overall Experience" },
+];
+
+export default function AISection() {
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveIndex((prev) => (prev + 1) % cards.length);
+        }, 4000);
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <section className="bg-[#0a0a0a] text-white py-16 px-6 md:px-12 lg:px-20">
+            {/* Heading */}
+
+            <h1 className="text-center">
+                <span className="text-[40px] md:text-[48px] lg:text-[54px] font-bold tracking-tight"
+                    style={{ fontFamily: "'Inter', sans-serif" }}>
+                    Build Smarter Bussiness with 
+                </span>
+            </h1>
+            <h1 className="text-center mb-14">
+                <span className="text-[40px] md:text-[48px] lg:text-[54px] font-bold tracking-tight"
+                    style={{ fontFamily: "'Inter', sans-serif" }}>
+                    AI-Powered Solutions
+                </span>
+            </h1>
+
+            {/* Main Grid: Left slider + Right stats */}
+            <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-6 items-stretch">
+
+                {/* ── LEFT: Card Slider ── */}
+                <div className="relative bg-[#111111] rounded-[20px] overflow-hidden flex flex-col justify-between min-h-[420px]">
+                    {/* Slides */}
+                    <div className="relative flex-1 overflow-hidden">
+                        {cards.map((card, index) => (
+                            <div
+                                key={index}
+                                className={`absolute inset-0 p-8 pt-10 flex flex-col transition-all duration-700 ease-in-out ${activeIndex === index
+                                        ? "opacity-100 translate-y-0"
+                                        : "opacity-0 translate-y-4 pointer-events-none"
+                                    }`}
+                            >
+                                {/* Icon */}
+                                <div className="mb-8">{card.icon}</div>
+
+                                {/* Title */}
+                                <h2
+                                    className="text-[22px] font-bold mb-4"
+                                    style={{ fontFamily: "'Inter', sans-serif" }}
+                                >
+                                    {card.title}
+                                </h2>
+
+                                {/* Description */}
+                                <p
+                                    className="text-[#9ca3af] text-[15px] leading-relaxed max-w-[300px]"
+                                    style={{ fontFamily: "'Inter', sans-serif" }}
+                                >
+                                    {card.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Navigation Dots */}
+                    <div className="flex gap-2.5 px-8 pb-8">
+                        {cards.map((_, index) => (
+                            <button
+                                key={index}
+                                onClick={() => setActiveIndex(index)}
+                                className={`h-[3px] rounded-full transition-all duration-500 cursor-pointer ${activeIndex === index
+                                        ? "w-12 bg-white"
+                                        : "w-8 bg-[#333333]"
+                                    }`}
+                            />
+                        ))}
+                    </div>
+                </div>
+
+                {/* ── RIGHT: Stats Grid ── */}
+                <div className="grid grid-cols-2 gap-4">
+                    {stats.map((stat, index) => (
+                        <div
+                            key={index}
+                            className={`bg-[#111111] rounded-[20px] p-8 flex flex-col justify-center border transition-all duration-500 hover:shadow-[0_0_20px_rgba(232,133,12,0.2)] ${index === 0
+                                    ? "border-[#E8850C] shadow-[0_0_25px_rgba(232,133,12,0.2)]"
+                                    : "border-[#E8850C]/20 hover:border-[#E8850C]/50"
+                                }`}
+                        >
+                            <h2
+                                className="text-[36px] md:text-[42px] font-bold leading-tight"
+                                style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                                {stat.number}
+                            </h2>
+                            <p
+                                className="text-[#9ca3af] text-base mt-2"
+                                style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                                {stat.label}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
