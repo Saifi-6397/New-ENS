@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* ── Placeholder: Xpressbaazaar ── */
+.placeholder-xpress { background: linear-gradient(135deg, #fff, #f8f4ec); width: 100%; height: 100%; }
+.placeholder-xpress .mock-nav { height: 36px; background: #1a1a2e; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+.placeholder-xpress .mock-nav span { width: 8px; height: 8px; border-radius: 50%; background: #e77d1a; }
+.placeholder-xpress .mock-nav span:nth-child(2) { background: #f0c040; }
+.placeholder-xpress .mock-nav span:nth-child(3) { background: #4caf50; }
+.placeholder-xpress .mock-hero { background: linear-gradient(135deg, #e77d1a, #f4a940); padding: 20px 16px; color: white; }
+.placeholder-xpress .mock-hero h3 { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+.placeholder-xpress .mock-hero p { font-family: 'Inter', sans-serif; font-size: 9px; margin: 0; opacity: 0.9; }
+.placeholder-xpress .mock-stats { display: flex; gap: 12px; padding: 12px 16px; background: rgba(231,125,26,0.08); }
+.placeholder-xpress .mock-stat { flex: 1; text-align: center; }
+.placeholder-xpress .mock-stat strong { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800; color: #e77d1a; display: block; }
+.placeholder-xpress .mock-stat small { font-family: 'Inter', sans-serif; font-size: 7px; color: #666; }
+.placeholder-xpress .mock-content { padding: 16px; }
+.placeholder-xpress .mock-content h4 { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: #1a1a2e; margin: 0 0 12px; text-align: center; }
+.placeholder-xpress .mock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.placeholder-xpress .mock-grid-item { aspect-ratio: 1; background: linear-gradient(135deg, #f5f0e6, #ece4d4); border-radius: 6px; }
+
+/* ── Placeholder: Planet ── */
+.placeholder-planet { background: #fff; width: 100%; height: 100%; }
+.placeholder-planet .mock-nav { height: 32px; background: #0d1b3e; display: flex; align-items: center; padding: 0 16px; justify-content: space-between; }
+.placeholder-planet .mock-nav-logo { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700; color: #4ecdc4; }
+.placeholder-planet .mock-nav-links { display: flex; gap: 10px; }
+.placeholder-planet .mock-nav-links span { width: 24px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.4); }
+.placeholder-planet .mock-hero { background: linear-gradient(135deg, #0d1b3e, #1a3a5c); padding: 24px 16px; color: white; position: relative; overflow: hidden; min-height: 100px; }
+.placeholder-planet .mock-hero::before { content: ''; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 80px; height: 80px; background: linear-gradient(135deg, #4ecdc4, #44a8a0); border-radius: 12px; opacity: 0.3; }
+.placeholder-planet .mock-hero h3 { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 900; margin: 0; line-height: 1.4; letter-spacing: 1px; text-transform: uppercase; max-width: 70%; }
+.placeholder-planet .mock-section { padding: 16px; text-align: center; }
+.placeholder-planet .mock-section small { font-family: 'Inter', sans-serif; font-size: 7px; color: #999; text-transform: uppercase; letter-spacing: 2px; }
+.placeholder-planet .mock-section h4 { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 800; color: #0d1b3e; margin: 6px 0 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.placeholder-planet .mock-cards { display: flex; gap: 8px; padding: 0 16px 16px; }
+.placeholder-planet .mock-industry-card { flex: 1; background: #f8f9fa; border-radius: 8px; padding: 10px 6px; text-align: center; }
+.placeholder-planet .mock-industry-card .icon-circle { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px; }
+.placeholder-planet .mock-industry-card:nth-child(1) .icon-circle { background: #e8f5e9; }
+.placeholder-planet .mock-industry-card:nth-child(2) .icon-circle { background: #e3f2fd; }
+.placeholder-planet .mock-industry-card:nth-child(3) .icon-circle { background: #fff3e0; }
+.placeholder-planet .mock-industry-card span { font-family: 'Inter', sans-serif; font-size: 7px; font-weight: 600; color: #333; }
+
+/* ── Placeholder: Corthay Shoes ── */
+.placeholder-shoes { background: #f5f0e8; width: 100%; height: 100%; display: flex; flex-direction: column; }
+.placeholder-shoes .mock-nav { height: 32px; background: #2c2420; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+.placeholder-shoes .mock-nav span { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: #d4a03c; letter-spacing: 3px; text-transform: uppercase; }
+.placeholder-shoes .mock-body { display: flex; flex: 1; }
+.placeholder-shoes .mock-left { flex: 1; padding: 20px 16px; display: flex; flex-direction: column; justify-content: center; }
+.placeholder-shoes .mock-left p { font-family: 'Playfair Display', serif; font-size: 12px; color: #2c2420; line-height: 1.5; margin: 0 0 12px; }
+.placeholder-shoes .mock-left small { font-family: 'Inter', sans-serif; font-size: 7px; color: #8b7355; text-transform: uppercase; letter-spacing: 2px; }
+.placeholder-shoes .mock-right { flex: 1; position: relative; overflow: hidden; }
+.placeholder-shoes .mock-shoe { position: absolute; inset: 0; background: linear-gradient(135deg, #8b6914, #c49a30, #a07818); display: flex; align-items: center; justify-content: center; }
+.placeholder-shoes .mock-shoe::after { content: ''; width: 70%; height: 30%; background: rgba(255,255,255,0.15); border-radius: 50% 50% 40% 40%; transform: rotate(-15deg); }
+.placeholder-shoes .mock-bottom { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; background: #ebe5da; }
+.placeholder-shoes .mock-bottom-item { aspect-ratio: 1; background: linear-gradient(135deg, #d4c5a9, #c9b896); border-radius: 4px; }
