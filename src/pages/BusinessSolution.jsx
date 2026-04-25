@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const cards = [
     {
@@ -55,15 +55,75 @@ const cards = [
     },
 ];
 
-const stats = [
-    { number: "3,400+", label: "Happy Clients" },
-    { number: "45+", label: "Global Expansion" },
-    { number: "35+", label: "Agency Alliance" },
-    { number: "9 +Year", label: "Overall Experience" },
+const statsData = [
+    { number: 3400, suffix: "+", label: "Happy Clients" },
+    { number: 45, suffix: "+", label: "Global Expansion" },
+    { number: 35, suffix: "+", label: "Agency Alliance" },
+    { number: 9, suffix: " +Year", label: "Overall Experience" },
 ];
+
+const CountUp = ({ end, suffix, duration = 2000, startScroll }) => {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        if (!startScroll) {
+            setCount(0); // Reset count when not visible
+            return;
+        }
+
+        let startTime = null;
+        let animationFrame;
+
+        const animate = (currentTime) => {
+            if (!startTime) startTime = currentTime;
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+            setCount(Math.floor(progress * end));
+
+            if (progress < 1) {
+                animationFrame = requestAnimationFrame(animate);
+            } else {
+                setCount(end);
+            }
+        };
+
+        animationFrame = requestAnimationFrame(animate);
+        return () => cancelAnimationFrame(animationFrame);
+    }, [end, duration, startScroll]);
+
+    // Format number with commas for values >= 1000
+    const formattedCount = count >= 1000 ? count.toLocaleString() : count;
+
+    return (
+        <h2
+            className="text-[36px] md:text-[42px] font-bold leading-tight"
+            style={{ fontFamily: "'Inter', sans-serif" }}
+        >
+            {formattedCount}{suffix}
+        </h2>
+    );
+};
 
 export default function AISection() {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [isVisible, setIsVisible] = useState(false);
+    const sectionRef = useRef(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                // Set visible only when intersecting, but we don't disconnect 
+                // so it can trigger again when scrolling back
+                setIsVisible(entry.isIntersecting);
+            },
+            { threshold: 0.1 }
+        );
+
+        if (sectionRef.current) {
+            observer.observe(sectionRef.current);
+        }
+
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -73,13 +133,12 @@ export default function AISection() {
     }, []);
 
     return (
-        <section className="bg-[#0a0a0a] text-white py-16 px-6 md:px-12 lg:px-20">
+        <section ref={sectionRef} className="bg-[#0a0a0a] text-white py-16 px-6 md:px-12 lg:px-20">
             {/* Heading */}
-
             <h1 className="text-center">
                 <span className="text-[40px] md:text-[48px] lg:text-[54px] font-bold tracking-tight"
                     style={{ fontFamily: "'Inter', sans-serif" }}>
-                    Build Smarter Bussiness with 
+                    Build Smarter Business with 
                 </span>
             </h1>
             <h1 className="text-center mb-14">
@@ -109,7 +168,7 @@ export default function AISection() {
 
                                 {/* Title */}
                                 <h2
-                                    className="text-[22px] font-bold mb-4"
+                                    className="text-[24px] font-bold mb-4"
                                     style={{ fontFamily: "'Inter', sans-serif" }}
                                 >
                                     {card.title}
@@ -117,7 +176,7 @@ export default function AISection() {
 
                                 {/* Description */}
                                 <p
-                                    className="text-[#9ca3af] text-[15px] leading-relaxed max-w-[300px]"
+                                    className="text-[#9ca3af] text-[18px] leading-relaxed max-w-[300px]"
                                     style={{ fontFamily: "'Inter', sans-serif" }}
                                 >
                                     {card.desc}
@@ -133,8 +192,8 @@ export default function AISection() {
                                 key={index}
                                 onClick={() => setActiveIndex(index)}
                                 className={`h-[3px] rounded-full transition-all duration-500 cursor-pointer ${activeIndex === index
-                                        ? "w-12 bg-white"
-                                        : "w-8 bg-[#333333]"
+                                        ? "w-16 bg-white"
+                                        : "w-16 bg-[#333333]"
                                     }`}
                             />
                         ))}
@@ -143,20 +202,21 @@ export default function AISection() {
 
                 {/* ── RIGHT: Stats Grid ── */}
                 <div className="grid grid-cols-2 gap-4">
-                    {stats.map((stat, index) => (
+                    {statsData.map((stat, index) => (
                         <div
                             key={index}
-                            className={`bg-[#111111] rounded-[20px] p-8 flex flex-col justify-center border transition-all duration-500 hover:shadow-[0_0_20px_rgba(232,133,12,0.2)] ${index === 0
-                                    ? "border-[#E8850C] shadow-[0_0_25px_rgba(232,133,12,0.2)]"
-                                    : "border-[#E8850C]/20 hover:border-[#E8850C]/50"
-                                }`}
+                            className={`bg-[#111111] rounded-[20px] p-8 flex flex-col justify-center transition-all duration-500 border  hover:shadow-[0_0_20px_rgba(232,133,12,0.1)] ${
+                                index === 0 ? "rounded-br-none " : 
+                                index === 1 ? "rounded-bl-none" :
+                                index === 2 ? "rounded-tr-none" :
+                                "rounded-tl-none"
+                            }`}
                         >
-                            <h2
-                                className="text-[36px] md:text-[42px] font-bold leading-tight"
-                                style={{ fontFamily: "'Inter', sans-serif" }}
-                            >
-                                {stat.number}
-                            </h2>
+                            <CountUp 
+                                end={stat.number} 
+                                suffix={stat.suffix} 
+                                startScroll={isVisible} 
+                            />
                             <p
                                 className="text-[#9ca3af] text-base mt-2"
                                 style={{ fontFamily: "'Inter', sans-serif" }}
