@@ -10,7 +10,7 @@
 .ai-solutions-container {
   max-width: 1400px;
   width: 100%;
-  margin: 0 auto;
+  margin: 0 80px;
 }
  
 .ai-solutions-title {
@@ -44,7 +44,7 @@
   display: inline-flex;
   background: #f4f4f5; /* off-white to contrast with the white active tabs */
   border-radius: 100px;
-  padding: 8px;
+  padding: 15px;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(0, 0, 0, 0.05);
   gap: 10px;
@@ -54,7 +54,7 @@
   background: transparent;
   border: none;
   color: #4b5563;
-  padding: 14px 44px;
+  padding: 10px 25px;
   font-size: 16px;
   font-weight: 700;
   border-radius: 100px;
