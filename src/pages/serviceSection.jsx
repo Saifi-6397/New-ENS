@@ -95,11 +95,11 @@ export default function ServicesSection() {
                                     <span className="text-[24px] md:text-[28px] text-white font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
                                         {item.number}
                                     </span>
-                                    <div className="flex gap-[5px] opacity-20">
-                                        {[...Array(5)].map((_, i) => (
+                                    <div className="flex gap-[5px]">
+                                        {[...Array(4)].map((_, i) => (
                                             <div
                                                 key={i}
-                                                className={`w-[3px] h-[16px] ${i === 0 ? "bg-white" : "bg-gray-400"
+                                                className={`w-[3px] h-[16px] ${i <= index ? "bg-white" : "bg-[#3f3f46]"
                                                     }`}
                                             ></div>
                                         ))}
