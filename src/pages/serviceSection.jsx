@@ -61,13 +61,13 @@ export default function ServicesSection() {
                     return (
                         <div
                             key={index}
-                            className={`border-b border-[#27272a] transition-colors duration-300 ${isActive ? 'bg-[#121212]' : 'bg-transparent'}`}
+                            className={`border-b border-[#27272a] transition-colors duration-300`}
                         >
 
                             {/* HEADER */}
                             <div
                                 onClick={() => toggle(index)}
-                                className="flex items-center justify-between py-8 md:py-10 cursor-pointer px-4 md:px-8 transition-all duration-300 border-b border-[#27272a]"
+                                className={`flex items-center justify-between py-6 md:py-8 cursor-pointer px-4 md:px-8 transition-all duration-300 border-b border-[#27272a] ${isActive ? 'bg-[#18181b]' : 'bg-transparent'}`}
                             >
                                 <div className="flex items-center gap-5">
                                     {/* Arrow Icon */}
@@ -92,7 +92,7 @@ export default function ServicesSection() {
                                 </div>
 
                                 <div className="flex items-center gap-4">
-                                    <span className="text-[24px] md:text-[28px] text-white font-bold" style={{ fontFamily: "'Inter', sans-serif" }}>
+                                    <span className="text-[24px] md:text-[28px] text-white font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
                                         {item.number}
                                     </span>
                                     <div className="flex gap-[5px] opacity-20">

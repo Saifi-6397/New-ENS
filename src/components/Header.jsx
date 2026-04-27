@@ -26,21 +26,19 @@ const Header = () => {
           <img src={logoImg} alt="ENS Logo" className="header-logo" />
         </div>
 
-        {/* Navigation */}
-        <nav className="nav-container">
-          <ul className="nav-links">
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#services">Our Services</a></li>
-            <li><a href="#work">Our Work</a></li>
-            <li><a href="#investors">Investor Relations</a></li>
-            <li><a href="#media">Media</a></li>
-            <li><a href="#careers">Careers</a></li>
-          </ul>
-        </nav>
-
-        {/* CTA Button */}
-        <div className="cta-container">
-          <button className="cta-button">Book a Consultation</button>
+        {/* Navigation & CTA Combined Pill */}
+        <div className="nav-pill-wrapper">
+          <nav className="nav-container">
+            <ul className="nav-links">
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Our Services</a></li>
+              <li><a href="#work">Our Work</a></li>
+              <li><a href="#investors">Investor Relations</a></li>
+              <li><a href="#media">Media</a></li>
+              <li><a href="#careers">Careers</a></li>
+            </ul>
+            <button className="cta-button">Book a Consultation</button>
+          </nav>
         </div>
       </div>
     </header>

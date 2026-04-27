@@ -63,6 +63,11 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  width: max-content;
+}
+
+.hero-actions:hover {
+  flex-direction: row-reverse;
 }
 
 .btn-get-started {
@@ -77,9 +82,9 @@
   transition: all 0.3s ease;
 }
 
-.btn-get-started:hover {
-  background-color: #f3f4f6;
-  transform: translateY(-2px);
+.hero-actions:hover .btn-get-started {
+  background-color: #f97316;
+  color: white;
 }
 
 .btn-arrow {
@@ -96,8 +101,18 @@
   transition: all 0.3s ease;
 }
 
-.btn-arrow:hover {
-  transform: scale(1.1);
+.hero-actions:hover .btn-arrow {
+  background-color: white;
+  color: black;
+}
+
+.arrow-icon {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+.hero-actions:hover .arrow-icon {
+  transform: rotate(-45deg);
 }
 
 .hero-pagination {
@@ -136,13 +151,16 @@
   .hero-section {
     background-position: center;
   }
+
   .hero-text-overlay {
     text-align: center;
     max-width: 100%;
   }
+
   .hero-subheading {
     margin: 0 auto 40px auto;
   }
+
   .hero-actions {
     justify-content: center;
   }
