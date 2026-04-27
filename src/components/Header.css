@@ -3,114 +3,156 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
-  padding: 30px 40px;
-  transition: all 0.3s ease-in-out;
-  /* Make header itself transparent, we'll style the container to look like the design */
+  z-index: 1000;
+  padding: 25px 50px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   background-color: transparent;
 }
-
+ 
 .header-shrunk {
-  padding: 10px 40px;
-  background-color: rgba(0, 0, 0, 0.85); /* Add solid background when scrolled */
-  backdrop-filter: blur(10px);
+  padding: 15px 50px;
+  background-color: rgba(5, 5, 5, 0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
-
+ 
 .header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1400px;
+  max-width: 1600px;
   margin: 0 auto;
 }
-
+ 
 /* Logo */
 .logo-container {
   flex-shrink: 0;
+  cursor: pointer;
 }
-
+ 
 .header-logo {
   height: 60px;
   width: auto;
-  transition: height 0.3s ease-in-out;
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.2));
 }
-
+ 
+.header-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.5));
+}
+ 
 .header-shrunk .header-logo {
   height: 45px;
 }
-
+ 
 /* Navigation */
 .nav-container {
-  width: 897px;
-  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(30, 30, 35, 0.8);
-  border-radius: 40px;
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0 30px;
+  border-radius: 100px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  height: 64px;
+  transition: all 0.5s ease;
 }
-
+ 
+.header-shrunk .nav-container {
+  height: 54px;
+  background: rgba(255, 255, 255, 0.05);
+}
+ 
 .nav-links {
   display: flex;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 40px; /* Increased gap to fill the wider container */
+  gap: 35px;
 }
-
+ 
 .nav-links li a {
-  color: #d1d5db;
+  color: #a1a1aa;
   text-decoration: none;
-  font-size: 16px; /* Slightly larger text */
+  font-size: 15px;
   font-weight: 500;
-  transition: color 0.2s ease;
+  transition: all 0.3s ease;
   font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
 }
-
+ 
 .nav-links li a:hover {
-  color: white;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
 }
-
+ 
+.nav-links li {
+  position: relative;
+}
+ 
+.nav-links li::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #f97316;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.8);
+}
+ 
+.nav-links li:hover::after {
+  width: 100%;
+}
+ 
 /* CTA Button */
 .cta-button {
-  background-color: #f97316;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
   color: white;
   border: none;
-  border-radius: 40px;
-  height: 64px; /* Matching height with nav */
-  padding: 0 32px;
+  border-radius: 100px;
+  height: 64px;
+  padding: 0 35px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   font-family: 'Inter', sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
 }
-
+ 
 .cta-button:hover {
-  background-color: #ea580c;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(249, 115, 22, 0.5);
+  filter: brightness(1.1);
 }
-
-.header-shrunk .nav-container {
-  height: 50px;
-  width: 800px;
-}
-
+ 
 .header-shrunk .cta-button {
-  height: 50px;
-  padding: 0 24px;
-  font-size: 14px;
+  height: 54px;
+  padding: 0 28px;
+  font-size: 15px;
 }
-
+ 
 /* Responsive */
-@media (max-width: 1024px) {
-  .nav-container {
-    display: none; /* Hide on smaller screens for simplicity, or implement hamburger */
+@media (max-width: 1200px) {
+  .nav-links {
+    gap: 20px;
   }
 }
+ 
+@media (max-width: 1024px) {
+  .header {
+    padding: 20px 30px;
+  }
+  .nav-container {
+    display: none;
+  }
+}
+ 
+ 

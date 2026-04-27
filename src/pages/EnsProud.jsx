@@ -5,17 +5,17 @@ import Rajnigandha from '../assets/Rajnigandha.png';
 import LiquidIV from '../assets/Liquid I.V.png';
 import Imagine from '../assets/Imagine.png';
 import women from '../assets/W 4 Women.png';
-
-
-
+ 
+ 
+ 
 const projects = [
   {
     id: 1,
     title: "Optimum Nutrition",
     tags: ["Design", "Development"],
-    bgImage: ONiamge, 
+    bgImage: ONiamge,
     // Sample video URL for hover effect
-    videoSrc: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" 
+    videoSrc: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
   },
   {
     id: 2,
@@ -53,103 +53,117 @@ const projects = [
     videoSrc: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
   }
 ];
-
+ 
 export default function EnsPortfolio() {
   return (
-    <div className="bg-[#0a0a0a] text-white py-24 px-6 md:px-12 lg:px-20 font-sans border-t border-[#1a1a1a]">
-      
+    <div className="bg-[#000] text-white py-32 px-6 md:px-12 lg:px-20 font-sans border-t border-white/5">
+     
       {/* HEADING */}
-      <div className="text-center mb-20">
-        <h2 
-          className="text-[36px] md:text-[48px] lg:text-[54px] font-semibold tracking-tight" 
-          style={{ fontFamily: "'Inter', sans-serif" }}
+      <div className="text-center mb-24 max-w-4xl mx-auto">
+        <h2
+          className="text-[42px] md:text-[56px] lg:text-[64px] font-bold tracking-tight leading-tight"
+          style={{ fontFamily: "'Inter', sans-serif", letterSpacing: '-2px' }}
         >
-          Trusted by Brands. Proven by Results
+          Trusted by <span className="text-[#f97316]">Brands</span>. <br/>
+          Proven by <span className="text-[#f97316]">Results</span>.
         </h2>
       </div>
-
+ 
       {/* GRID */}
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+      <div className="max-w-[1500px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+        {projects.map((project, idx) => (
+          <ProjectCard key={project.id} project={project} index={idx} />
         ))}
       </div>
-
+ 
     </div>
   );
 }
-
-function ProjectCard({ project }) {
+ 
+function ProjectCard({ project, index }) {
   const [isHovered, setIsHovered] = useState(false);
-
+ 
   return (
-    <div 
-      className="group flex flex-col gap-6 cursor-pointer"
+    <div
+      className="group flex flex-col gap-8 cursor-pointer relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      style={{
+        opacity: 0,
+        animation: `fadeUp 0.8s ease-out ${index * 0.15}s forwards`
+      }}
     >
       {/* Image Container */}
-      <div className="relative w-full aspect-[4/4.5] md:aspect-[4/4.8] bg-[#111] overflow-hidden">
+      <div className="relative w-full aspect-[3/4] bg-[#111] overflow-hidden rounded-[32px] border border-white/5 group-hover:border-[#f97316]/30 transition-all duration-500">
         {/* Background Image */}
-        <img 
-          src={project.bgImage} 
-          alt={project.title} 
-          className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out ${
-            isHovered ? 'blur-md scale-110' : 'blur-0 scale-100'
+        <img
+          src={project.bgImage}
+          alt={project.title}
+          className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
+            isHovered ? 'scale-110' : 'scale-100'
           }`}
         />
-        
-        {/* Dark overlay for better video contrast */}
-        <div 
-          className={`absolute inset-0 bg-black/40 transition-opacity duration-700 ease-in-out ${
-            isHovered ? 'opacity-100' : 'opacity-0'
+       
+        {/* Dark overlay with grain effect or similar could go here */}
+        <div
+          className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-700 ease-in-out ${
+            isHovered ? 'opacity-100' : 'opacity-40'
           }`}
         ></div>
-
+ 
         {/* Video Overlay */}
-        <div 
-          className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-in-out ${
-            isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        <div
+          className={`absolute inset-0 flex items-center justify-center transition-all duration-700 cubic-bezier(0.19, 1, 0.22, 1) ${
+            isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-90 translate-y-10'
           }`}
         >
-          <div className="w-[85%] rounded-[12px] overflow-hidden shadow-2xl">
+          <div className="w-[90%] rounded-[24px] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] border border-white/10">
             {isHovered && (
-               <video 
-                src={project.videoSrc} 
-                autoPlay 
-                loop 
-                muted 
+               <video
+                src={project.videoSrc}
+                autoPlay
+                loop
+                muted
                 playsInline
                 className="w-full h-auto object-cover"
               />
             )}
           </div>
         </div>
+ 
+        {/* Dynamic Title Overlay for better UX */}
+        <div className={`absolute bottom-8 left-8 transition-all duration-500 ${isHovered ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'}`}>
+           <p className="text-[#f97316] font-bold text-sm uppercase tracking-widest mb-1">Project 0{project.id}</p>
+           <h3 className="text-3xl font-bold text-white leading-none">{project.title}</h3>
+        </div>
       </div>
-
-      {/* Info Section - Remains in DOM to prevent layout shift, but fades in on hover */}
-      <div 
-        className={`flex justify-between items-start transition-opacity duration-500 ease-in-out ${
-          isHovered ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        <h3 
-          className="text-white text-xl md:text-[22px] font-semibold tracking-wide" 
-          style={{ fontFamily: "'Inter', sans-serif" }}
-        >
-          {project.title}
-        </h3>
-        <div className="flex flex-col gap-2 items-end">
-          {project.tags.map(tag => (
-            <span 
-              key={tag} 
-              className="bg-white text-black px-4 py-1.5 rounded-full text-[12.5px] font-semibold leading-none"
+ 
+      {/* Info Section - Static part */}
+      <div className="flex justify-between items-center px-2">
+        <div className="flex flex-col gap-1">
+          <h3 className="text-white text-xl font-bold group-hover:text-[#f97316] transition-colors duration-300">
+            {project.title}
+          </h3>
+          <p className="text-white/40 text-sm font-medium">Click to view project</p>
+        </div>
+        <div className="flex gap-2">
+          {project.tags.slice(0, 1).map(tag => (
+            <span
+              key={tag}
+              className="border border-white/20 text-white/60 px-5 py-1.5 rounded-full text-[12px] font-bold uppercase tracking-widest"
             >
               {tag}
             </span>
           ))}
         </div>
       </div>
+ 
+      <style jsx>{`
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(40px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </div>
   );
 }

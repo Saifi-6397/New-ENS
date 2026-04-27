@@ -54,6 +54,16 @@ const tabContent = [
  
 const AiSolutions = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const [isChanging, setIsChanging] = useState(false);
+ 
+  const handleTabClick = (index) => {
+    if (index === activeTab) return;
+    setIsChanging(true);
+    setTimeout(() => {
+      setActiveTab(index);
+      setIsChanging(false);
+    }, 400);
+  };
  
   const activeData = tabContent[activeTab];
  
@@ -61,9 +71,9 @@ const AiSolutions = () => {
     <section className="ai-solutions-section">
       <div className="ai-solutions-container">
        
-        <h2 className="ai-solutions-title">
+        <h2 className="ai-solutions-title reveal-text">
           Transforming Your Business With<br />
-          Intelligent AI Solutions
+          <span className="highlight-text">Intelligent AI Solutions</span>
         </h2>
  
         {/* Tabs */}
@@ -73,7 +83,7 @@ const AiSolutions = () => {
               <button
                 key={tab.id}
                 className={`ai-tab-btn ${activeTab === index ? 'active' : ''}`}
-                onClick={() => setActiveTab(index)}
+                onClick={() => handleTabClick(index)}
               >
                 {tab.tabLabel}
                 {activeTab === index && <span className="active-indicator"></span>}
@@ -83,7 +93,7 @@ const AiSolutions = () => {
         </div>
  
         {/* Content Area */}
-        <div className="ai-content-wrapper">
+        <div className={`ai-content-wrapper ${isChanging ? 'fade-out' : 'fade-in'}`}>
           {/* Left Column */}
           <div
             className="ai-content-left"
@@ -93,7 +103,7 @@ const AiSolutions = () => {
             <h3 className="ai-content-heading">{activeData.heading}</h3>
             <ul className="ai-content-list">
               {activeData.features.map((feature, idx) => (
-                <li key={idx}>
+                <li key={idx} style={{ animationDelay: `${idx * 0.1}s` }} className="list-item-animate">
                   <span className="bullet-dot"></span>
                   {feature}
                 </li>
@@ -106,6 +116,7 @@ const AiSolutions = () => {
             className="ai-content-right"
             style={{ backgroundColor: activeData.rightBg }}
           >
+            <div className="image-aura"></div>
             <img src={activeData.image} alt={activeData.label} className="ai-feature-image" />
           </div>
         </div>
