@@ -1,30 +1,37 @@
 import { useState } from 'react';
 import './Brand.css';
+import blackberry from '../assets/blackbery.png';
+import snapdeal from '../assets/snapdeal.png';
+import optimum from '../assets/on.png';
+import bata from '../assets/bata.png';
+import nevia from '../assets/nevia.png';
+import paytm from '../assets/paytm.png';
+import cureveda from '../assets/cureveda.png';
+import vlcc from '../assets/vlcc.png';
+import redtape from '../assets/redtape.png';
+import vi from '../assets/vi.png';
+
 
 const Brand = () => {
   const [activeTab, setActiveTab] = useState('brands');
 
-  // Sample data for logos
+  // Data for logos
   const partnerBrandsRow1 = [
-    { name: 'Blackberrys', font: 'serif' },
-    { name: 'Snapdeal', font: 'sans-serif' },
-    { name: 'Optimum Nutrition', font: 'sans-serif', bold: true },
-    { name: 'Bata', font: 'cursive' },
-    { name: 'NIVEA', font: 'sans-serif', bold: true },
-    { name: 'Paytm', font: 'sans-serif', bold: true },
-    { name: 'Samsung', font: 'sans-serif' },
-    { name: 'PUMA', font: 'sans-serif', bold: true }
+    { name: 'Blackberry', icon: blackberry },
+    { name: 'Snapdeal', icon: snapdeal },
+    { name: 'Optimum Nutrition', icon: optimum },
+    { name: 'Bata', icon: bata },
+    { name: 'NIVEA', icon: nevia },
+    { name: 'Paytm', icon: paytm },
   ];
 
   const partnerBrandsRow2 = [
-    { name: 'REDTAPE', font: 'sans-serif', italic: true, bold: true },
-    { name: 'VI', font: 'sans-serif', bold: true, size: 'large' },
-    { name: 'CUREVEDA', font: 'sans-serif', bold: true },
-    { name: 'VLCC', font: 'serif' },
-    { name: 'LG', font: 'sans-serif' },
-    { name: 'Nike', font: 'sans-serif', italic: true, bold: true },
-    { name: 'Adidas', font: 'sans-serif', bold: true },
-    { name: 'Sony', font: 'serif' }
+    { name: 'REDTAPE', icon: redtape },
+    { name: 'VI', icon: vi },
+    { name: 'CUREVEDA', icon: cureveda },
+    { name: 'VLCC', icon: vlcc },
+    { name: 'Samsung', font: 'sans-serif' },
+    { name: 'PUMA', font: 'sans-serif', bold: true }
   ];
 
   const techPartnersRow1 = [
@@ -34,8 +41,6 @@ const Brand = () => {
     { name: 'IBM', font: 'sans-serif', bold: true },
     { name: 'Oracle', font: 'sans-serif', bold: true },
     { name: 'SAP', font: 'sans-serif' },
-    { name: 'Salesforce', font: 'sans-serif' },
-    { name: 'Adobe', font: 'sans-serif', bold: true }
   ];
 
   const techPartnersRow2 = [
@@ -44,8 +49,6 @@ const Brand = () => {
     { name: 'Dell', font: 'sans-serif', bold: true },
     { name: 'HP', font: 'sans-serif', italic: true },
     { name: 'Nvidia', font: 'sans-serif', bold: true },
-    { name: 'VMware', font: 'sans-serif' },
-    { name: 'Red Hat', font: 'sans-serif', bold: true },
     { name: 'Snowflake', font: 'sans-serif' }
   ];
 
@@ -53,6 +56,18 @@ const Brand = () => {
   const row2 = activeTab === 'brands' ? partnerBrandsRow2 : techPartnersRow2;
 
   const renderLogo = (brand, index) => {
+    if (brand.icon) {
+      return (
+        <div className="brand-card" key={index}>
+          <img 
+            src={brand.icon} 
+            alt={brand.name} 
+            className="brand-image-logo"
+            style={{ maxHeight: '45px', width: 'auto', objectFit: 'contain', filter: 'grayscale(100%) brightness(200%)' }} 
+          />
+        </div>
+      );
+    }
     return (
       <div className="brand-card" key={index}>
         <span 
@@ -66,7 +81,6 @@ const Brand = () => {
             textTransform: brand.name === 'NIVEA' || brand.name === 'VLCC' || brand.name === 'VI' ? 'uppercase' : 'none'
           }}
         >
-          {brand.name === 'Snapdeal' && <span style={{color: '#E02020', marginRight: '5px'}}>⬢</span>}
           {brand.name}
         </span>
       </div>

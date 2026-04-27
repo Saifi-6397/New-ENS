@@ -31,7 +31,7 @@ export default function Footer() {
             <img src={img15} alt="ENS Logo" className="h-[80px] w-auto object-contain" />
           </div>
           
-          <p className="text-[14px] leading-[1.6] font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-sm leading-[1.6] font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
             We have established a reputation for consistently delivering mission critical, technically challenging projects under tight time
           </p>
 
@@ -55,7 +55,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-2">
             {quickLinks.map((link, idx) => (
               <li key={idx}>
-                <a href="#" className="hover:text-white transition-colors text-[14.5px] font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <a href="#" className="hover:text-white transition-colors text-lg font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
                   {link}
                 </a>
               </li>
@@ -69,21 +69,21 @@ export default function Footer() {
             Contact Us
           </h3>
           
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 text-lg">
             <div>
-              <p className="text-[#a1a1aa] text-[14.5px] mb-2 font-light" style={{ fontFamily: "'Inter', sans-serif" }}>India</p>
-              <p className="text-[#a1a1aa] text-[14.5px] font-light leading-[1.6]" style={{ fontFamily: "'Inter', sans-serif" }}>
+              <p className="text-[#a1a1aa]  mb-2 font-light" style={{ fontFamily: "'Inter', sans-serif" }}>India</p>
+              <p className="text-[#a1a1aa]  font-light leading-[1.6]" style={{ fontFamily: "'Inter', sans-serif" }}>
                 B-16, B Block, Sector 63, Noida,<br />
                 Uttar Pradesh 201307
               </p>
             </div>
 
             {/* Email */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 text-lg">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5 text-[#a1a1aa]">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
               </svg>
-              <a href="mailto:info@ens.enterprises" className="hover:text-white transition-colors text-[14.5px] font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
+              <a href="mailto:info@ens.enterprises" className="hover:text-white transition-colors text-lg font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
                 info@ens.enterprises
               </a>
             </div>
@@ -94,7 +94,7 @@ export default function Footer() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.48-4.18-7.076-7.076l1.293-.97c.362-.271.527-.733.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
               </svg>
               <div className="flex flex-col gap-1">
-                <a href="tel:+919971960940" className="hover:text-white transition-colors text-[14.5px] font-light" style={{ fontFamily: "'Inter', sans-serif" }}>+91 9971960940   +91 8860775669</a>
+                <a href="tel:+919971960940" className="hover:text-white transition-colors text-lg font-light" style={{ fontFamily: "'Inter', sans-serif" }}>+91 9971960940   +91 8860775669</a>
                 {/* <a href="tel:+918860775669" className="hover:text-white transition-colors text-[14.5px] font-light" style={{ fontFamily: "'Inter', sans-serif" }}></a> */}
               </div>
             </div>
@@ -121,6 +121,13 @@ export default function Footer() {
           </div>
         </div>
 
+      </div>
+
+      {/* ── Bottom Copyright ── */}
+      <div className="mt-8 pt-8 border-t border-gray-700 text-center">
+        <p className="text-[14px] font-light tracking-wide" style={{ fontFamily: "'Inter', sans-serif" }}>
+          www.ens.enterprises ©2026. All Rights Reserved
+        </p>
       </div>
     </footer>
   );

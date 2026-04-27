@@ -1,44 +1,75 @@
 import React, { useState } from 'react';
+import ReactIcon from '../assets/React.png';
+import nextIcon from '../assets/next.png';
+import angularIcon from '../assets/angular.png';
+import vueIcon from '../assets/Vue.png';
+import wordpress from '../assets/wordpress.png';
+import figmaIcon from '../assets/figma.png';
+import typescriptIcon from '../assets/TS 1.png';
+import shopifyIcon from '../assets/spf 1.png'; 
+import magento from '../assets/megento.png';
+import joomla from '../assets/jom.png';
+import prestashop from '../assets/presta.png';
+import bigCommerce from '../assets/Bigg.png';
+import squareSpace from '../assets/sqr.png';
+import nodejs from '../assets/nodejs.png';
+import docker from '../assets/docker.png';
+import kubernetes from '../assets/kuber.png';
+import python from '../assets/python.png';
+import redis from '../assets/redis.png';
+import mysql from '../assets/mysql.png';
+import postgracesql from '../assets/postgrr.png';
 
 const techData = {
   Frontend: [
-    { name: 'React js', category: 'Frontend', icon: 'react' },
-    { name: 'Next js', category: 'Framework', icon: 'next' },
-    { name: 'Angular', category: 'Frontend', icon: 'angular' },
-    { name: 'Vue js', category: 'Frontend', icon: 'vue' },
-    { name: 'HTML5', category: 'Markup', icon: 'html5' },
-    { name: 'Tailwind', category: 'Styling', icon: 'tailwind' },
-    { name: 'Figma', category: 'UI UX Design', icon: 'figma' },
-    { name: 'TypeScript', category: 'Language', icon: 'typescript' },
+
+    { name: 'React js', category: 'Frontend', icon: ReactIcon },
+    { name: 'Next js', category: 'Framework', icon: nextIcon },
+    { name: 'Angular', category: 'Frontend', icon: angularIcon },
+    { name: 'Vue js', category: 'Frontend', icon: vueIcon },
+    { name: "Wordpress", category: "CMS", icon: wordpress },
+    { name: 'Shopify', category: 'E-commerce', icon: shopifyIcon },
+    { name: 'Figma', category: 'UI UX Design', icon: figmaIcon },
+    { name: 'TypeScript', category: 'Language', icon: typescriptIcon },
   ],
   Backend: [
-    { name: 'Node js', category: 'Backend', icon: 'node' },
-    { name: 'Python', category: 'Language', icon: 'python' },
-    { name: 'Django', category: 'Framework', icon: 'django' },
-    { name: 'Java', category: 'Language', icon: 'java' },
-    { name: 'MongoDB', category: 'Database', icon: 'mongodb' },
-    { name: 'PostgreSQL', category: 'Database', icon: 'postgresql' },
-    { name: 'AWS', category: 'Cloud', icon: 'aws' },
-    { name: 'Docker', category: 'DevOps', icon: 'docker' },
+    { name: 'Node js', category: 'Backend', icon: nodejs },
+    { name: 'Python', category: 'Language', icon: python },
+    { name: 'MY SQL', category: 'Database', icon: mysql },
+    { name: 'PostgreSQL', category: 'Database', icon: postgracesql },
+    { name: 'Redis', category: 'Cache', icon: redis },
+    { name: 'Docker', category: 'Devops', icon: docker },
+    { name: 'Kubernetes', category: 'Cloud', icon: kubernetes },
+    // { name: 'Docker', category: 'DevOps', icon: 'docker' },
   ],
   CMS: [
-    { name: 'Wordpress', category: 'CMS', icon: 'wordpress' },
-    { name: 'Shopify', category: 'E-commerce', icon: 'shopify' },
-    { name: 'Webflow', category: 'Builder', icon: 'webflow' },
-    { name: 'Magento', category: 'E-commerce', icon: 'magento' },
-    { name: 'Strapi', category: 'Headless CMS', icon: 'strapi' },
-    { name: 'Contentful', category: 'Headless CMS', icon: 'contentful' },
-    { name: 'Ghost', category: 'Blogging', icon: 'ghost' },
+    { name: 'Wordpress', category: 'CMS', icon: wordpress },
+    { name: 'Magento', category: 'E-commerce', icon: magento},
+    { name: 'Drupal', category: 'Traditional CMS', icon: 'Drupal' },
+    { name: 'Joomla', category: 'Traditional CMS', icon: joomla },
+    { name: 'PristaShop', category: 'E-commerce', icon: prestashop},
+    { name: 'BigCommerce', category: 'E-commerce', icon: bigCommerce },
+    { name: 'Square Space', category: 'Frontend', icon: squareSpace },
     { name: 'Wix', category: 'Builder', icon: 'wix' },
   ],
 };
 
-const TechIcon = ({ type }) => {
+const TechIcon = ({ icon, name }) => {
+  const isImageUrl = icon && (typeof icon !== 'string' || icon.includes('/') || icon.startsWith('data:'));
+
   return (
-    <div className="w-10 h-10 bg-[#333333] rounded-[10px] flex items-center justify-center shrink-0">
-      <span className="text-white font-bold text-[18px]">
-        {type.substring(0, 1).toUpperCase()}
-      </span>
+    <div className="w-10 h-10 flex items-center justify-center shrink-0">
+      {isImageUrl ? (
+        <div className="w-full h-full bg-[#333333] rounded-[10px] flex items-center justify-center">
+        <img src={icon} alt={name} className="h-[20px] object-contain" />
+          </div>
+      ) : (
+        <div className="w-full h-full bg-[#333333] rounded-[10px] flex items-center justify-center">
+          <span className="text-white font-bold text-[18px]">
+            {name.substring(0, 1).toUpperCase()}
+          </span>
+        </div>
+      )}
     </div>
   );
 };
@@ -87,10 +118,10 @@ export default function TechMaster() {
                 key={index}
                 className="bg-[#111111] p-8 flex items-center gap-4 transition-colors hover:bg-[#1a1a1a]"
               >
-                <TechIcon type={tech.icon} />
+                <TechIcon icon={tech.icon} name={tech.name} />
                 <div>
                   <h3
-                    className="text-white text-[18px] font-medium mb-0.5"
+                    className="text-white text-2xl font-medium mb-0.5"
                     style={{ fontFamily: "'Inter', sans-serif" }}
                   >
                     {tech.name}
