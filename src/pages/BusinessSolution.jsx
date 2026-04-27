@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import confetti from 'canvas-confetti';
 
 const cards = [
     {
@@ -59,10 +60,10 @@ const statsData = [
     { number: 3400, suffix: "+", label: "Happy Clients" },
     { number: 45, suffix: "+", label: "Global Expansion" },
     { number: 35, suffix: "+", label: "Agency Alliance" },
-    { number: 9, suffix: " +Year", label: "Overall Experience" },
+    { number: 10, suffix: " Years", label: "Overall Experience", triggerConfetti: true },
 ];
 
-const CountUp = ({ end, suffix, duration = 2000, startScroll }) => {
+const CountUp = ({ end, suffix, duration = 2000, startScroll, onComplete }) => {
     const [count, setCount] = useState(0);
 
     useEffect(() => {
@@ -83,12 +84,13 @@ const CountUp = ({ end, suffix, duration = 2000, startScroll }) => {
                 animationFrame = requestAnimationFrame(animate);
             } else {
                 setCount(end);
+                if (onComplete) onComplete();
             }
         };
 
         animationFrame = requestAnimationFrame(animate);
         return () => cancelAnimationFrame(animationFrame);
-    }, [end, duration, startScroll]);
+    }, [end, duration, startScroll, onComplete]);
 
     // Format number with commas for values >= 1000
     const formattedCount = count >= 1000 ? count.toLocaleString() : count;
@@ -107,6 +109,8 @@ export default function AISection() {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef(null);
+    const confettiCount = useRef(0);
+    const confettiTimer = useRef(null);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -158,9 +162,9 @@ export default function AISection() {
                         {cards.map((card, index) => (
                             <div
                                 key={index}
-                                className={`absolute inset-0 p-8 pt-10 flex flex-col transition-all duration-700 ease-in-out ${activeIndex === index
-                                        ? "opacity-100 translate-y-0"
-                                        : "opacity-0 translate-y-4 pointer-events-none"
+                                className={`absolute inset-0 p-8 pt-10 flex flex-col ${activeIndex === index
+                                        ? "opacity-100 translate-x-0 transition-all duration-700 ease-in-out"
+                                        : "opacity-0 translate-x-full pointer-events-none"
                                     }`}
                             >
                                 {/* Icon */}
@@ -205,18 +209,38 @@ export default function AISection() {
                     {statsData.map((stat, index) => (
                         <div
                             key={index}
-                            className={`bg-[#111111] rounded-[20px] p-8 flex flex-col justify-center transition-all duration-500 border  hover:shadow-[0_0_20px_rgba(232,133,12,0.1)] ${
+                            onMouseEnter={(e) => {
+                                if (stat.triggerConfetti && confettiCount.current < 10) {
+                                    confettiCount.current += 1;
+                                    if (!confettiTimer.current) {
+                                        confettiTimer.current = setTimeout(() => {
+                                            confettiCount.current = 0;
+                                            confettiTimer.current = null;
+                                        }, 60000);
+                                    }
+                                    const rect = e.currentTarget.getBoundingClientRect();
+                                    const x = (rect.left + rect.width / 2) / window.innerWidth;
+                                    const y = (rect.top + rect.height / 2) / window.innerHeight;
+                                    confetti({
+                                        particleCount: 150,
+                                        spread: 70,
+                                        origin: { x, y },
+                                        colors: ['#f97316', '#fb923c', '#ffffff']
+                                    });
+                                }
+                            }}
+                            className={`bg-[#111111] rounded-[20px] p-8 flex flex-col justify-center transition-all duration-500 border border-[#3d2e1a] shadow-[0_0_15px_rgba(200,122,26,0.05)] hover:border-[#c87a1a] hover:shadow-[0_0_30px_rgba(200,122,26,0.3)] ${
                                 index === 0 ? "rounded-br-none " : 
                                 index === 1 ? "rounded-bl-none" :
                                 index === 2 ? "rounded-tr-none" :
                                 "rounded-tl-none"
                             }`}
                         >
-                            <CountUp 
-                                end={stat.number} 
-                                suffix={stat.suffix} 
-                                startScroll={isVisible} 
-                            />
+                             <CountUp 
+                                 end={stat.number} 
+                                 suffix={stat.suffix} 
+                                 startScroll={isVisible} 
+                             />
                             <p
                                 className="text-[#9ca3af] text-base mt-2"
                                 style={{ fontFamily: "'Inter', sans-serif" }}

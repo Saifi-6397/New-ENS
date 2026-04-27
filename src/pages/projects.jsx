@@ -27,7 +27,7 @@ export default function MoreProjects() {
         <h1 className="text-5xl font-light">(243)</h1>
 
         {/* RIGHT CONTENT */}
-        <div className="flex flex-col items-end gap-6 w-[60%]">
+        <div className="flex flex-col items-end gap-6 w-[50%]">
           
           {/* TITLE */}
           <div className="text-4xl font-light flex items-center gap-4">
