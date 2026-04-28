@@ -70,8 +70,8 @@ const TechIcon = ({ icon, name }) => {
   return (
     <div className="w-10 h-10 flex items-center justify-center shrink-0">
       {isImageUrl ? (
-        <div className="w-full h-full bg-[#333333] rounded-[10px] flex items-center justify-center">
-        <img src={icon} alt={name} className="h-[20px] object-contain" />
+        <div className="w-[90px] h-[50px] bg-[#333333] rounded-[10px] flex items-center justify-center">
+        <img src={icon} alt={name} className="h-[30px] object-contain" />
           </div>
       ) : (
         <div className="w-full h-full bg-[#333333] rounded-[10px] flex items-center justify-center">
