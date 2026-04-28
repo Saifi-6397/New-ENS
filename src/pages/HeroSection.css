@@ -81,7 +81,7 @@
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 5px;
   width: max-content;
 }
 
@@ -184,3 +184,62 @@
   }
 }
  
+/* ===================== */
+/* Platform Badges – Slide 3 */
+/* ===================== */
+.hero-platform-badges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.platform-badge {
+  position: absolute;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35));
+  border-radius: 16px;
+  width: 180px;
+  object-fit: contain;
+}
+
+/* Shopify – center-left of the right half */
+.badge-shopify {
+  left: 50%;
+  top: 34%;
+  width: 145px;
+  animation: badgeFloat1 7s ease-in-out infinite;
+}
+
+/* Magento – top-right corner */
+.badge-magento {
+  right: 10%;
+  top: 22%;
+  width: 165px;
+  animation: badgeFloat2 8s ease-in-out infinite;
+}
+
+/* WooCommerce – bottom-right corner */
+.badge-woocommerce {
+  right: 10%;
+  bottom: 28%;
+  width: 165px;
+  animation: badgeFloat3 9s ease-in-out infinite;
+}
+
+@keyframes badgeFloat1 {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-14px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes badgeFloat2 {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes badgeFloat3 {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-18px); }
+  100% { transform: translateY(0px); }
+}

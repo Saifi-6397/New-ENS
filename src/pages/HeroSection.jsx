@@ -1,10 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import image1 from "../assets/heroImages/1.png";
 import image2 from "../assets/heroImages/2.png";
 import image3 from "../assets/heroImages/3.png";
+import shopify from "../assets/heroImages/Frame 73.png";
+import magento from "../assets/heroImages/Frame 74.png";
+import woocommerce from "../assets/heroImages/Frame 72.png";
 import './HeroSection.css';
  
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -39,6 +42,7 @@ const slides = [
 const HeroSection = () => {
   const containerRef = useRef(null);
   const slidesRef = useRef([]);
+  const [activeSlide, setActiveSlide] = useState(0);
  
   useEffect(() => {
     const cards = slidesRef.current;
@@ -47,7 +51,16 @@ const HeroSection = () => {
     let ctx = gsap.context(() => {
       // Stacking effect
       cards.forEach((card, index) => {
-        if (index === cards.length - 1) return; // Don't animate the last card away
+        if (index === cards.length - 1) {
+          // Trigger for the last slide to handle Enter/Back
+          ScrollTrigger.create({
+            trigger: card,
+            start: "top top",
+            onEnter: () => setActiveSlide(index),
+            onEnterBack: () => setActiveSlide(index),
+          });
+          return;
+        }
  
         gsap.to(card, {
           scale: 0.8,
@@ -59,8 +72,24 @@ const HeroSection = () => {
             scrub: true,
             pin: true,
             pinSpacing: false,
+            onEnter: () => setActiveSlide(index),
+            onEnterBack: () => setActiveSlide(index),
           }
         });
+      });
+
+      // Hide pagination when leaving hero section
+      ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        onToggle: self => {
+          gsap.to(".hero-pagination", {
+            opacity: self.isActive ? 1 : 0,
+            pointerEvents: self.isActive ? "all" : "none",
+            duration: 0.3
+          });
+        }
       });
     }, containerRef);
  
@@ -113,6 +142,15 @@ const HeroSection = () => {
               </div>
             </div>
           </div>
+
+          {/* Floating platform badges — only on slide 3 (Ecommerce) */}
+          {index === 2 && (
+            <div className="hero-platform-badges">
+              <img src={shopify}    alt="Shopify"    className="platform-badge badge-shopify" />
+              <img src={magento}    alt="Magento"    className="platform-badge badge-magento" />
+              <img src={woocommerce} alt="WooCommerce" className="platform-badge badge-woocommerce" />
+            </div>
+          )}
         </section>
       ))}
  
@@ -121,7 +159,7 @@ const HeroSection = () => {
         {slides.map((_, idx) => (
           <button
             key={idx}
-            className="dot"
+            className={`dot ${activeSlide === idx ? 'active' : ''}`}
             onClick={() => handleDotClick(idx)}
             aria-label={`Go to slide ${idx + 1}`}
           />
