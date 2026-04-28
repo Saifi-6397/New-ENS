@@ -51,20 +51,22 @@ const HeroSection = () => {
     let ctx = gsap.context(() => {
       // Stacking effect
       cards.forEach((card, index) => {
-        if (index === cards.length - 1) {
-          // Trigger for the last slide to handle Enter/Back
-          ScrollTrigger.create({
-            trigger: card,
-            start: "top top",
-            onEnter: () => setActiveSlide(index),
-            onEnterBack: () => setActiveSlide(index),
-          });
-          return;
-        }
+        // Dot synchronization trigger
+        ScrollTrigger.create({
+          trigger: card,
+          start: "top center",
+          end: "bottom center",
+          onToggle: self => {
+            if (self.isActive) setActiveSlide(index);
+          }
+        });
+
+        if (index === cards.length - 1) return; // Last card only needs dot sync
  
         gsap.to(card, {
-          scale: 0.8,
-          opacity: 0.5,
+          xPercent: -100,
+          scale: 0.9,
+          opacity: 0,
           scrollTrigger: {
             trigger: card,
             start: "top top",
@@ -72,8 +74,6 @@ const HeroSection = () => {
             scrub: true,
             pin: true,
             pinSpacing: false,
-            onEnter: () => setActiveSlide(index),
-            onEnterBack: () => setActiveSlide(index),
           }
         });
       });
@@ -82,7 +82,7 @@ const HeroSection = () => {
       ScrollTrigger.create({
         trigger: containerRef.current,
         start: "top top",
-        end: "bottom bottom",
+        end: "bottom top",
         onToggle: self => {
           gsap.to(".hero-pagination", {
             opacity: self.isActive ? 1 : 0,
