@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import './AiSolutions.css';
- 
+import aiChatBot from "../assets/2img.png"
+import ensWealth from "../assets/1img.jpg"
+import ocr1 from "../assets/3img.jpg"
+import ocr2 from "../assets/img4.png"
+
 const tabContent = [
   {
     id: 'chatbot',
@@ -14,48 +18,51 @@ const tabContent = [
       'Automated order tracking and support',
       'Personalized customer engagement'
     ],
-    image: '/images/ai_chatbot.png',
+    image: aiChatBot,
     leftBg: '#e8e8fc', // light purple matching the design
     rightBg: '#fdfaf5' // light beige matching the design
   },
   {
     id: 'enswealth',
     tabLabel: 'ENS Wealth',
-    label: 'ENS Wealth',
-    heading: 'Intelligent Wealth Management at Your Fingertips.',
+    label: 'ENS WEALTH (STOCK PREDICATION)',
+    heading: 'Simplifying Financial Growth With Smart Automation',
     features: [
-      'Real-time portfolio tracking and analytics',
-      'AI-driven investment recommendations',
-      'Automated risk assessment and profiling',
-      'Seamless integration with banking APIs',
-      'Secure and compliant financial data handling'
+      'Automated financial tracking',
+      'Smarter client engagement',
+      'Real-time reporting and insights',
+      'Workflow optimization',
+      'Secure and scalable infrastructure',
+      'Better decision-making with AI insights'
     ],
-    image: '/images/ens_wealth.png',
+    image: ensWealth,
     leftBg: '#eaf4ea', // light green
     rightBg: '#fdfaf5'
   },
   {
     id: 'ocr',
     tabLabel: 'OCR',
-    label: 'Intelligent OCR',
-    heading: 'Digitize Documents with Precision and Speed.',
+    label: 'OCR',
+    heading: 'Turn Documents Into Actionable Digital Data. Superfast !!',
     features: [
-      'Extract data from invoices and receipts instantly',
-      'High accuracy across multiple languages',
-      'Automated data entry and verification',
-      'Seamless ERP and CRM integration',
-      'Reduce manual processing errors by 99%'
+      'Invoice and form automation',
+      'Reduced manual data entry',
+      'Improved operational efficiency',
+      'Secure document processing',
+      'Easy integration with existing systems'
     ],
-    image: '/images/slide2.png', // Fallback image since OCR generation hit rate limit
-    leftBg: '#e6f0fa', // light blue
-    rightBg: '#fdfaf5'
+    image: ocr1,
+    secondaryImage: ocr2, // Overlay image
+    leftBg: '#e6f0fa',
+    rightBg: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+    rightIsGradient: true
   }
 ];
- 
+
 const AiSolutions = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [isChanging, setIsChanging] = useState(false);
- 
+
   const handleTabClick = (index) => {
     if (index === activeTab) return;
     setIsChanging(true);
@@ -64,18 +71,17 @@ const AiSolutions = () => {
       setIsChanging(false);
     }, 400);
   };
- 
+
   const activeData = tabContent[activeTab];
- 
+
   return (
     <section className="ai-solutions-section">
       <div className="ai-solutions-container">
-       
         <h2 className="ai-solutions-title reveal-text">
           Transforming Your Business With<br />
           <span className="highlight-text">Intelligent AI Solutions</span>
         </h2>
- 
+
         {/* Tabs */}
         <div className="ai-tabs-wrapper">
           <div className="ai-tabs-container">
@@ -91,7 +97,7 @@ const AiSolutions = () => {
             ))}
           </div>
         </div>
- 
+
         {/* Content Area */}
         <div className={`ai-content-wrapper ${isChanging ? 'fade-out' : 'fade-in'}`}>
           {/* Left Column */}
@@ -110,20 +116,26 @@ const AiSolutions = () => {
               ))}
             </ul>
           </div>
- 
+
           {/* Right Column */}
           <div
             className="ai-content-right"
-            style={{ backgroundColor: activeData.rightBg }}
+            style={
+              activeData.rightIsGradient
+                ? { background: activeData.rightBg }
+                : { backgroundColor: activeData.rightBg }
+            }
           >
             <div className="image-aura"></div>
-            <img src={activeData.image} alt={activeData.label} className="ai-feature-image" />
+            <img src={activeData.image} alt={activeData.label} className={`ai-feature-image ${activeData.secondaryImage ? 'shifted' : ''}`} />
+            {activeData.secondaryImage && (
+              <img src={activeData.secondaryImage} alt={`${activeData.label} secondary`} className="ai-feature-image-secondary" />
+            )}
           </div>
         </div>
- 
       </div>
     </section>
   );
 };
- 
+
 export default AiSolutions;
