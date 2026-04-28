@@ -10,5 +10,6 @@
 }
 
 .animate-scroll {
-  animation: scroll 5s linear infinite;
+  animation: scroll 50s linear infinite;
+  width: max-content;
 }
