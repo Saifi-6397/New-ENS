@@ -21,6 +21,26 @@ import govt from '../assets/govt.png';
 import hul from '../assets/HUL.png';
 import tupperware from '../assets/Tupperware.png';
 import yoho from '../assets/yoho.png';
+import aitrillion from '../assets/Ai Trillion.png';
+import ansCommerce from '../assets/anscommerce.png';
+import appMarker from '../assets/appmaker.png';
+import googlePartner from '../assets/Goggle Partner.png';
+import gokwik from '../assets/gokwik.png';
+import growave from '../assets/Growave.png';
+import gupshup from '../assets/gupShup.png';
+import hubspot from '../assets/hubspot.png';
+import intrakt from '../assets/interakt.png';
+import inviteReferrals from '../assets/invitereferal.png';
+import limeChat from '../assets/LimeChat.png';
+import payoneer from '../assets/Payoneer.png';
+import pushOwl from '../assets/Pushowl.png';
+import razorpay from '../assets/Razorpay.png';
+import shipRocket from '../assets/Shiprocket.png';
+import shipTurtle from '../assets/Shipturtle.png';
+import uniCommerce from '../assets/Unicommerce.png';
+import wati from '../assets/Wati.png';
+import wizzy from '../assets/Wizzy.png';
+
 
 const Brand = () => {
   const [activeTab, setActiveTab] = useState('brands');
@@ -49,27 +69,34 @@ const Brand = () => {
     { name: 'Government', icon: govt },
     { name: 'HUL', icon: hul },
     { name: 'Tupperware', icon: tupperware },
-    { name: 'Yoho', icon: yoho  },
+    { name: 'Yoho', icon: yoho },
     { name: 'Colgate', icon: colgate },
 
   ];
 
   const techPartnersRow1 = [
-    { name: 'Microsoft', font: 'sans-serif' },
-    { name: 'Google', font: 'sans-serif' },
-    { name: 'AWS', font: 'sans-serif', bold: true },
-    { name: 'IBM', font: 'sans-serif', bold: true },
-    { name: 'Oracle', font: 'sans-serif', bold: true },
-    { name: 'SAP', font: 'sans-serif' },
+    { name: 'AI Trillion', icon: aitrillion },
+    { name: 'Anscommerce', icon: ansCommerce },
+    { name: 'App marker', icon: appMarker },
+    { name: 'Google Partner', icon: googlePartner },
+    { name: 'GOkwik', icon: gokwik },
+    { name: 'Growave', icon: growave },
+    { name: 'GupShup', icon: gupshup },
+    { name: 'Hubspot', icon: hubspot },
+    { name: 'Intrakt', icon: intrakt },
+    { name: 'Invite Refrals', icon: inviteReferrals },
   ];
 
   const techPartnersRow2 = [
-    { name: 'Intel', font: 'sans-serif' },
-    { name: 'Cisco', font: 'sans-serif' },
-    { name: 'Dell', font: 'sans-serif', bold: true },
-    { name: 'HP', font: 'sans-serif', italic: true },
-    { name: 'Nvidia', font: 'sans-serif', bold: true },
-    { name: 'Snowflake', font: 'sans-serif' }
+    { name: 'Lime Chat', icon: limeChat },
+    { name: 'Payoneer', icon: payoneer },
+    { name: 'Push Owl', icon: pushOwl },
+    { name: 'Razorpay', icon: razorpay },
+    { name: 'ShipRocket', icon: shipRocket },
+    { name: 'SHIPTURTLE', icon: shipTurtle },
+    { name: 'UniCommerce', icon: uniCommerce },
+    { name: 'Wati', icon: wati },
+    { name: 'Wizzy', icon: wizzy },
   ];
 
   const row1 = activeTab === 'brands' ? partnerBrandsRow1 : techPartnersRow1;
@@ -79,22 +106,22 @@ const Brand = () => {
     if (brand.icon) {
       return (
         <div className="brand-card" key={index}>
-          <img 
-            src={brand.icon} 
-            alt={brand.name} 
+          <img
+            src={brand.icon}
+            alt={brand.name}
             className="brand-image-logo"
-            style={{ maxHeight: '45px', width: 'auto', objectFit: 'contain', filter: 'grayscale(100%) brightness(200%)' }} 
+            style={{ maxHeight: '45px', width: 'auto', objectFit: 'contain', filter: 'grayscale(100%) brightness(200%)' }}
           />
         </div>
       );
     }
     return (
       <div className="brand-card" key={index}>
-        <span 
+        <span
           className="brand-text-logo"
           style={{
-            fontFamily: brand.font === 'serif' ? 'Georgia, serif' : 
-                        brand.font === 'cursive' ? 'cursive' : 'sans-serif',
+            fontFamily: brand.font === 'serif' ? 'Georgia, serif' :
+              brand.font === 'cursive' ? 'cursive' : 'sans-serif',
             fontWeight: brand.bold ? '800' : '500',
             fontStyle: brand.italic ? 'italic' : 'normal',
             fontSize: brand.size === 'large' ? '32px' : '20px',
@@ -110,19 +137,19 @@ const Brand = () => {
   return (
     <section className="brand-section">
       <div className="brand-container">
-        
+
         <h2 className="brand-title">Our Partner Brands & Tech Partners</h2>
 
         {/* Toggle Container */}
         <div className="brand-toggle-wrapper">
           <div className="brand-toggle">
-            <button 
+            <button
               className={`toggle-btn ${activeTab === 'brands' ? 'active' : ''}`}
               onClick={() => setActiveTab('brands')}
             >
               Partner Brands
             </button>
-            <button 
+            <button
               className={`toggle-btn ${activeTab === 'tech' ? 'active' : ''}`}
               onClick={() => setActiveTab('tech')}
             >
@@ -133,7 +160,7 @@ const Brand = () => {
 
         {/* Marquee Rows */}
         <div className="marquee-wrapper">
-          
+
           {/* Row 1: Moves Left */}
           <div className="marquee row-left">
             <div className="marquee-content">
