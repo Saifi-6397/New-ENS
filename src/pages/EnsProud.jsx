@@ -119,7 +119,7 @@ function ProjectCard({ project }) {
                 loop
                 muted
                 playsInline
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-cover rounded-[12px]"
               />
             )}
           </div>

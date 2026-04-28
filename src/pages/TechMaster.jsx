@@ -19,16 +19,25 @@ import python from '../assets/python.png';
 import redis from '../assets/redis.png';
 import mysql from '../assets/mysql.png';
 import postgracesql from '../assets/postgrr.png';
+import smartcheckout from '../assets/shopifylogo/checkoutplus.webp';
+import smartage from '../assets/shopifylogo/age.webp';
+import zipcode from '../assets/shopifylogo/zipcode.webp';
+import rating from '../assets/shopifylogo/rating.webp';
+import sms from '../assets/shopifylogo/sms.webp';
+import loyality from "../assets/shopifylogo/DS.png";
+import php from '../assets/php.png';
+import fluter from '../assets/flutter.png';
+import Drupal from '../assets/Drupal.png';
 
 const techData = {
   Frontend: [
 
-    { name: 'React js', category: 'Frontend', icon: ReactIcon },
-    { name: 'Next js', category: 'Framework', icon: nextIcon },
-    { name: 'Angular', category: 'Frontend', icon: angularIcon },
-    { name: 'Vue js', category: 'Frontend', icon: vueIcon },
-    { name: "Wordpress", category: "CMS", icon: wordpress },
-    { name: 'Shopify', category: 'E-commerce', icon: shopifyIcon },
+    { name: 'React js', category: 'Web-Development', icon: ReactIcon },
+    { name: 'Next js', category: 'Web-Development', icon: nextIcon },
+    { name: 'Angular', category: 'Web-Development', icon: angularIcon },
+    { name: 'Vue js', category: 'Web-Development', icon: vueIcon },
+    { name: "Flutter", category: "Mobile Development", icon: fluter },
+    { name: 'React-Native', category: 'Mobile Development', icon: ReactIcon },
     { name: 'Figma', category: 'UI UX Design', icon: figmaIcon },
     { name: 'TypeScript', category: 'Language', icon: typescriptIcon },
   ],
@@ -40,27 +49,27 @@ const techData = {
     { name: 'Redis', category: 'Cache', icon: redis },
     { name: 'Docker', category: 'Devops', icon: docker },
     { name: 'Kubernetes', category: 'Cloud', icon: kubernetes },
-    // { name: 'Docker', category: 'DevOps', icon: 'docker' },
+    { name: 'Php', category: 'Language', icon: php },
   ],
   CMS: [
     { name: 'Wordpress', category: 'CMS', icon: wordpress },
     { name: 'Magento', category: 'E-commerce', icon: magento },
-    { name: 'Drupal', category: 'Traditional CMS', icon: 'Drupal' },
+    { name: 'Drupal', category: 'Traditional CMS', icon: Drupal },
     { name: 'Joomla', category: 'Traditional CMS', icon: joomla },
-    { name: 'PristaShop', category: 'E-commerce', icon: prestashop },
-    { name: 'BigCommerce', category: 'E-commerce', icon: bigCommerce },
-    { name: 'Square Space', category: 'Frontend', icon: squareSpace },
-    { name: 'Wix', category: 'Builder', icon: 'wix' },
+    { name: 'Prestashop', category: 'E-commerce', icon: prestashop },
+    { name: 'Bigcommerce', category: 'E-commerce', icon: bigCommerce },
+    { name: 'Squarespace', category: 'Frontend', icon: squareSpace },
+    { name: 'Shopify', category: 'E-commerce', icon: shopifyIcon },
   ],
   'Our Apps': [
-    { name: 'Vibe Connect', category: 'AI Chatbot', icon: shopifyIcon },
-    { name: 'Vibe Buy Button', category: 'Conversions', icon: shopifyIcon },
-    { name: 'Vibe Trust Badge', category: 'Security', icon: shopifyIcon },
-    { name: 'Vibe Sales Pop', category: 'Social Proof', icon: shopifyIcon },
-    { name: 'Vibe Multi Currency', category: 'International', icon: shopifyIcon },
-    { name: 'Vibe Wishlist', category: 'Retention', icon: shopifyIcon },
-    { name: 'Vibe Reviews', category: 'Social Proof', icon: shopifyIcon },
-    { name: 'Vibe Ship Bar', category: 'Marketing', icon: shopifyIcon },
+    { name: 'Checkout Plus', category: 'Public', icon: smartcheckout },
+    { name: 'Zipcode Tracker', category: 'Public', icon: zipcode },
+    { name: 'SMS Notification', category: 'Public', icon: sms },
+    { name: 'Age Verification', category: 'Public', icon: smartage },
+    { name: 'Ratings & Review', category: 'Public', icon: rating },
+    { name: 'Loyalty', category: 'Custom', icon: loyality },
+    { name: 'Subscription', category: 'Custom', icon: shopifyIcon },
+    
   ],
 };
 
@@ -106,7 +115,7 @@ export default function TechMaster() {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-6 py-2.5 rounded-full text-[15px] font-medium transition-all duration-300 ${
+                className={`px-6 py-2.5 rounded-full text-[15px] font-medium transition-all duration-300 cursor-pointer ${
                   activeTab === tab
                     ? 'bg-white text-black'
                     : 'text-white hover:text-gray-300'

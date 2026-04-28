@@ -14,21 +14,22 @@ export default function ServicesSection() {
                 "Predictive Analytics",
             ],
         },
-        {
-            title: "Cloud & Infrastructure",
+                {
+            title: "E-Commerce Solutions",
             number: "02",
-            content: ["Cloud Setup", "DevOps", "Scalable Systems"],
+            content: ["Shopify", "WooCommerce", "Custom Stores"],
         },
         {
             title: "Software Development",
             number: "03",
             content: ["Web Apps", "Mobile Apps", "Custom Software"],
         },
-        {
-            title: "E-Commerce Solutions",
+                {
+            title: "Cloud & Infrastructure",
             number: "04",
-            content: ["Shopify", "WooCommerce", "Custom Stores"],
+            content: ["Cloud Setup", "DevOps", "Scalable Systems"],
         },
+
     ];
 
     const toggle = (index) => {

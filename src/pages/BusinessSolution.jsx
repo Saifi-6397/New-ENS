@@ -39,7 +39,7 @@ const cards = [
 const statsData = [
     { number: 3400, suffix: "+", label: "Happy Clients" },
     { number: 45, suffix: "+", label: "Global Expansion" },
-    { number: 35, suffix: "+", label: "Agency Alliance" },
+    { number: 35, suffix: "+", label: "Agency Partners" },
     { number: 10, suffix: " Years", label: "Overall Experience", triggerConfetti: true },
 ];
 
