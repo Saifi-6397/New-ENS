@@ -106,7 +106,7 @@
 
 .ai-content-left {
   flex: 0.95;
-  padding: 50px 40px;
+  padding: 50px 35px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -201,15 +201,15 @@
 }
 
 .ai-feature-image.shifted {
-  transform: translateX(-15%);
+  transform: translateX(-10%);
   max-width: 100%;
-  right: auto;
+  right: 5%;
 }
 
 .ai-feature-image-secondary {
   position: absolute;
   z-index: 2;
-  right: 0%;
+  right: 4%;
   bottom: 20%;
   max-width: 35%;
   max-height: 85%;
