@@ -44,13 +44,23 @@ const techData = {
   ],
   CMS: [
     { name: 'Wordpress', category: 'CMS', icon: wordpress },
-    { name: 'Magento', category: 'E-commerce', icon: magento},
+    { name: 'Magento', category: 'E-commerce', icon: magento },
     { name: 'Drupal', category: 'Traditional CMS', icon: 'Drupal' },
     { name: 'Joomla', category: 'Traditional CMS', icon: joomla },
-    { name: 'PristaShop', category: 'E-commerce', icon: prestashop},
+    { name: 'PristaShop', category: 'E-commerce', icon: prestashop },
     { name: 'BigCommerce', category: 'E-commerce', icon: bigCommerce },
     { name: 'Square Space', category: 'Frontend', icon: squareSpace },
     { name: 'Wix', category: 'Builder', icon: 'wix' },
+  ],
+  'Our Apps': [
+    { name: 'Vibe Connect', category: 'AI Chatbot', icon: shopifyIcon },
+    { name: 'Vibe Buy Button', category: 'Conversions', icon: shopifyIcon },
+    { name: 'Vibe Trust Badge', category: 'Security', icon: shopifyIcon },
+    { name: 'Vibe Sales Pop', category: 'Social Proof', icon: shopifyIcon },
+    { name: 'Vibe Multi Currency', category: 'International', icon: shopifyIcon },
+    { name: 'Vibe Wishlist', category: 'Retention', icon: shopifyIcon },
+    { name: 'Vibe Reviews', category: 'Social Proof', icon: shopifyIcon },
+    { name: 'Vibe Ship Bar', category: 'Marketing', icon: shopifyIcon },
   ],
 };
 
@@ -76,7 +86,7 @@ const TechIcon = ({ icon, name }) => {
 
 export default function TechMaster() {
   const [activeTab, setActiveTab] = useState('Frontend');
-  const tabs = ['Frontend', 'Backend', 'CMS'];
+  const tabs = ['Frontend', 'Backend', 'CMS', 'Our Apps'];
 
   return (
     <section className="bg-black py-20 px-6 md:px-12 lg:px-20">

@@ -3,54 +3,34 @@ import confetti from 'canvas-confetti';
 
 const cards = [
     {
-        title: "Build & Integrate",
-        desc: "From Shopify and ONDC to AI chatbots, Power BI, and cloud solutions—we engineer scalable systems tailored to your needs.",
+        title: "Our Vision",
+        desc: "Our vision is to drive a new era of development growth and productivity via realizing the full potential of IT services. We aim to be a leading IT service provider, delivering high-quality web and software development solutions in the competitive global marketplace. We are committed to guiding our customers toward success and building long-lasting partnerships grounded in trust.",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
                 <circle cx="32" cy="32" r="32" fill="#E8850C" />
-                <circle cx="32" cy="22" r="6" fill="white" />
-                <ellipse cx="32" cy="38" rx="10" ry="7" fill="white" />
-                <circle cx="18" cy="26" r="4.5" fill="white" />
-                <ellipse cx="18" cy="39" rx="7" ry="5" fill="white" />
-                <circle cx="46" cy="26" r="4.5" fill="white" />
-                <ellipse cx="46" cy="39" rx="7" ry="5" fill="white" />
+                <path d="M32 18l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1 4-8z" fill="white" />
             </svg>
         ),
     },
     {
-        title: "AI Automation",
-        desc: "Automate workflows using smart AI tools, machine learning models, and intelligent systems—reduce manual effort and boost productivity.",
+        title: "Our Mission",
+        desc: "We value and uphold integrity in everything we do, understanding that our growth and success are built on the success of every client project. Our focus on operational and service excellence drives us to prioritize people, processes, and clients alike. We are committed to recruiting and retaining top talent, ensuring the highest quality while optimizing time and cost.",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
                 <circle cx="32" cy="32" r="32" fill="#E8850C" />
-                <rect x="20" y="18" width="24" height="20" rx="3" stroke="white" strokeWidth="2.5" fill="none" />
-                <path d="M28 42v4M36 42v4M24 46h16" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-                <circle cx="32" cy="28" r="5" stroke="white" strokeWidth="2" fill="none" />
-                <path d="M32 25v3l2 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M22 42l10-20 10 20H22z" fill="white" />
+                <circle cx="32" cy="18" r="3" fill="white" />
             </svg>
         ),
     },
     {
-        title: "Cloud Solutions",
-        desc: "Deploy scalable and secure cloud infrastructure for your business. From AWS to Azure, we build resilient architectures.",
+        title: "Core Values",
+        desc: "ENS Enterprises began its journey in 2016 in Noida, India, with a vision to empower businesses through innovative technology solutions. Today, ENS is recognized as a leading technology and e-commerce solutions provider, earning accolades such as the Distinguished Entrepreneur Award in IT and being featured on national television for industry contributions.",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
                 <circle cx="32" cy="32" r="32" fill="#E8850C" />
-                <path d="M22 38a8 8 0 0115.5-3A6 6 0 0144 38H22z" fill="white" />
-                <rect x="26" y="42" width="12" height="2" rx="1" fill="white" />
-                <rect x="28" y="46" width="8" height="2" rx="1" fill="white" />
-            </svg>
-        ),
-    },
-    {
-        title: "Data Analytics",
-        desc: "Leverage data insights using Power BI and advanced analytics tools. Transform raw data into actionable business intelligence.",
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className="w-14 h-14">
-                <circle cx="32" cy="32" r="32" fill="#E8850C" />
-                <rect x="20" y="36" width="6" height="10" rx="1" fill="white" />
-                <rect x="29" y="28" width="6" height="18" rx="1" fill="white" />
-                <rect x="38" y="22" width="6" height="24" rx="1" fill="white" />
+                <path d="M20 44V20h4v20h16v4H20z" fill="white" />
+                <path d="M28 36l8-8 8 8" stroke="white" strokeWidth="3" fill="none" />
             </svg>
         ),
     },
@@ -168,19 +148,19 @@ export default function AISection() {
                                     }`}
                             >
                                 {/* Icon */}
-                                <div className="mb-8">{card.icon}</div>
+                                {/* <div className="mb-2">{card.icon}</div> */}
 
                                 {/* Title */}
                                 <h2
-                                    className="text-[24px] font-bold mb-4"
+                                    className="text-[24px] font-bold mb-4 flex items-center gap-3"
                                     style={{ fontFamily: "'Inter', sans-serif" }}
                                 >
-                                    {card.title}
+                                    {card.icon}  {card.title} 
                                 </h2>
 
                                 {/* Description */}
                                 <p
-                                    className="text-[#9ca3af] text-[18px] leading-relaxed max-w-[300px]"
+                                    className="text-[#9ca3af] text-[18px] leading-relaxed max-w-[600px]"
                                     style={{ fontFamily: "'Inter', sans-serif" }}
                                 >
                                     {card.desc}

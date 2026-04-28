@@ -10,7 +10,17 @@ import cureveda from '../assets/cureveda.png';
 import vlcc from '../assets/vlcc.png';
 import redtape from '../assets/redtape.png';
 import vi from '../assets/vi.png';
-
+import ample from '../assets/ample.png';
+import babyforest from '../assets/baby forest.png';
+import bagrry from '../assets/bagrry.png';
+import britania from '../assets/britania.png';
+import colgate from '../assets/colgate.png';
+import traya from '../assets/Traya.png';
+import goodbug from '../assets/Good Bug.png';
+import govt from '../assets/govt.png';
+import hul from '../assets/HUL.png';
+import tupperware from '../assets/Tupperware.png';
+import yoho from '../assets/yoho.png';
 
 const Brand = () => {
   const [activeTab, setActiveTab] = useState('brands');
@@ -23,6 +33,10 @@ const Brand = () => {
     { name: 'Bata', icon: bata },
     { name: 'NIVEA', icon: nevia },
     { name: 'Paytm', icon: paytm },
+    { name: 'Ample', icon: ample },
+    { name: 'Baby Forest', icon: babyforest },
+    { name: 'Bagrry', icon: bagrry },
+    { name: 'Britania', icon: britania },
   ];
 
   const partnerBrandsRow2 = [
@@ -30,8 +44,14 @@ const Brand = () => {
     { name: 'VI', icon: vi },
     { name: 'CUREVEDA', icon: cureveda },
     { name: 'VLCC', icon: vlcc },
-    { name: 'Samsung', font: 'sans-serif' },
-    { name: 'PUMA', font: 'sans-serif', bold: true }
+    { name: 'Traya', icon: traya },
+    { name: 'Good Bug', icon: goodbug },
+    { name: 'Government', icon: govt },
+    { name: 'HUL', icon: hul },
+    { name: 'Tupperware', icon: tupperware },
+    { name: 'Yoho', icon: yoho  },
+    { name: 'Colgate', icon: colgate },
+
   ];
 
   const techPartnersRow1 = [
