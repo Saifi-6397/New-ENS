@@ -39,7 +39,7 @@ import shipRocket from '../assets/Shiprocket.png';
 import shipTurtle from '../assets/Shipturtle.png';
 import uniCommerce from '../assets/Unicommerce.png';
 import wati from '../assets/Wati.png';
-import wizzy from '../assets/Wizzy.png';
+// import wizzy from '../assets/Wizzy.png';
 
 
 const Brand = () => {
@@ -96,7 +96,7 @@ const Brand = () => {
     { name: 'SHIPTURTLE', icon: shipTurtle },
     { name: 'UniCommerce', icon: uniCommerce },
     { name: 'Wati', icon: wati },
-    { name: 'Wizzy', icon: wizzy },
+    // { name: 'Wizzy', icon: wizzy },
   ];
 
   const row1 = activeTab === 'brands' ? partnerBrandsRow1 : techPartnersRow1;
