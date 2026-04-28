@@ -17,13 +17,45 @@
   position: relative;
   overflow: hidden;
   z-index: 1;
-  /* Stacking 3D effect: adding a drop shadow for separation */
-  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.9);
+  /* Stacking 3D effect: top-edge shadow so new slide casts onto old */
+  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.95);
 }
- 
+
+/* Ensure proper stacking order: later slides sit on top */
 .hero-section:nth-child(2) { z-index: 2; }
 .hero-section:nth-child(3) { z-index: 3; }
- 
+
+/* ================================= */
+/* Dark gradient overlay on every slide for text legibility */
+/* ================================= */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.15) 75%,
+    transparent 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Subtle top vignette for depth when slides stack */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
 /* Spotlight Effect */
 .hero-spotlight {
   position: absolute;
@@ -32,52 +64,98 @@
   width: 100%;
   height: 100%;
   background: radial-gradient(
-    circle at 50% 50%,
-    rgba(249, 115, 22, 0.05) 0%,
-    transparent 60%
+    ellipse 70% 60% at 30% 50%,
+    rgba(249, 115, 22, 0.04) 0%,
+    transparent 70%
   );
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
 }
- 
+
+/* ================================= */
+/* Content wrapper */
+/* ================================= */
 .hero-content-wrapper {
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  padding: 120px 60px 60px 60px;
+  padding: 120px 60px 80px 60px;
   height: 100vh;
   display: flex;
   align-items: center;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
  
 .hero-text-overlay {
-  max-width: 850px;
+  max-width: 700px;
 }
- 
+
+/* ================================= */
+/* Staggered text entrance animation */
+/* ================================= */
+.hero-content-wrapper .hero-heading span {
+  display: inline;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroTextReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-content-wrapper .hero-heading span:nth-child(1) { animation-delay: 0.1s; }
+.hero-content-wrapper .hero-heading span:nth-child(3) { animation-delay: 0.25s; }
+.hero-content-wrapper .hero-heading span:nth-child(5) { animation-delay: 0.4s; }
+
+.hero-content-wrapper .hero-subheading {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroTextReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+.hero-content-wrapper .hero-actions {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroTextReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+}
+
+@keyframes heroTextReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================= */
+/* Typography */
+/* ================================= */
 .hero-heading {
-  font-size: 60px;
-  line-height: 1.1;
+  font-size: 62px;
+  line-height: 1.05;
   font-weight: 700;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
   font-family: 'Inter', sans-serif;
-  letter-spacing: -3.5px;
+  letter-spacing: -3px;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.4);
 }
  
 .hero-heading .highlight {
   color: #f97316;
-  text-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+  text-shadow: 0 0 40px rgba(249, 115, 22, 0.35), 0 0 80px rgba(249, 115, 22, 0.1);
 }
  
 .hero-subheading {
-  font-size: 20px;
+  font-size: 18px;
   color: #a1a1aa;
-  margin-bottom: 50px;
-  line-height: 1.6;
-  max-width: 500px;
+  margin-bottom: 44px;
+  line-height: 1.7;
+  max-width: 480px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.2px;
 }
- 
+
+/* ================================= */
+/* CTA buttons */
+/* ================================= */
 .hero-actions {
   display: flex;
   align-items: center;
@@ -95,10 +173,12 @@
   border: none;
   border-radius: 40px;
   padding: 16px 36px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
 }
 
 .hero-actions:hover .btn-get-started {
@@ -111,87 +191,143 @@
   color: white;
   border: none;
   border-radius: 50%;
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.3);
 }
 
 .hero-actions:hover .btn-arrow {
   background-color: white;
   color: black;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
 }
 
 .arrow-icon {
   transform: rotate(180deg);
-  transition: transform 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .hero-actions:hover .arrow-icon {
   transform: rotate(-45deg);
 }
- 
+
+/* ================================= */
+/* Pagination dots — frosted glass pill */
+/* ================================= */
 .hero-pagination {
   position: fixed;
-  bottom: 60px;
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 15px;
+  align-items: center;
+  gap: 12px;
   z-index: 1000;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
  
 .dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: all 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+  padding: 0;
 }
  
 .dot:hover {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.2);
 }
  
 .dot.active {
   background-color: #f97316;
-  width: 40px;
+  width: 36px;
   border-radius: 10px;
-  box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.55);
 }
- 
+
+/* ================================= */
+/* Responsive */
+/* ================================= */
 @media (max-width: 1200px) {
   .hero-heading {
-    font-size: 64px;
+    font-size: 52px;
   }
 }
- 
+
 @media (max-width: 1024px) {
+  .hero-content-wrapper {
+    padding: 100px 40px 60px 40px;
+  }
   .hero-text-overlay {
     text-align: center;
     max-width: 100%;
+  }
+  .hero-heading {
+    font-size: 44px;
+    letter-spacing: -2px;
   }
   .hero-subheading {
     margin: 0 auto 40px auto;
   }
   .hero-actions {
     justify-content: center;
+    margin: 0 auto;
+  }
+  .hero-platform-badges {
+    display: none;
   }
 }
- 
-/* ===================== */
+
+@media (max-width: 640px) {
+  .hero-content-wrapper {
+    padding: 90px 24px 40px 24px;
+  }
+  .hero-heading {
+    font-size: 34px;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .hero-subheading {
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .btn-get-started {
+    padding: 14px 28px;
+    font-size: 15px;
+  }
+  .btn-arrow {
+    width: 48px;
+    height: 48px;
+  }
+  .hero-pagination {
+    bottom: 30px;
+    padding: 8px 14px;
+    gap: 10px;
+  }
+}
+
+/* ================================= */
 /* Platform Badges – Slide 3 */
-/* ===================== */
+/* ================================= */
 .hero-platform-badges {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 .platform-badge {
@@ -242,4 +378,70 @@
   0%   { transform: translateY(0px); }
   50%  { transform: translateY(-18px); }
   100% { transform: translateY(0px); }
+}
+
+/* ================================= */
+/* Scroll-down hint (first slide only) */
+/* ================================= */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+  opacity: 0;
+  animation: scrollHintFadeIn 1s 1.2s forwards;
+}
+
+.scroll-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.scroll-wheel {
+  width: 3px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 3px;
+  animation: scrollWheelBounce 2s ease-in-out infinite;
+}
+
+.scroll-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@keyframes scrollHintFadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes scrollWheelBounce {
+  0%   { transform: translateY(0); opacity: 1; }
+  50%  { transform: translateY(6px); opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 1024px) {
+  .hero-scroll-hint {
+    right: 40px;
+    bottom: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-scroll-hint {
+    display: none;
+  }
 }
