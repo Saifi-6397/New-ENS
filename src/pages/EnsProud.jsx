@@ -34,7 +34,7 @@ const projects = [
     title: "Walks Paris",
     tags: ["Design", "Branding"],
     bgImage: Imagine,
-    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439042/video4_kfqle0.mp4"
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439069/video6_goxnva.mp4"
   },
   {
     id: 5,
@@ -48,7 +48,7 @@ const projects = [
     title: "Mac for students",
     tags: ["Development"],
     bgImage: women,
-    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439069/video6_goxnva.mp4"
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439042/video4_kfqle0.mp4"
   }
 ];
  
