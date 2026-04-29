@@ -24,13 +24,13 @@ export default function MoreProjects() {
       <div className="flex items-center justify-between">
         
         {/* LEFT TEXT */}
-        <h1 className="text-5xl font-light">(243)</h1>
+        <h1 className="text-5xl font-bold" style={{ fontFamily: "'Darker Grotesque', sans-serif" }}>(243)</h1>
 
         {/* RIGHT CONTENT */}
         <div className="flex flex-col items-end gap-6 w-[50%]">
           
           {/* TITLE */}
-          <div className="text-4xl font-light flex items-center gap-4">
+          <div className="text-4xl font-bold flex items-center gap-4" style={{ fontFamily: "'Darker Grotesque', sans-serif" }}>
             MORE PROJECT
             <span className="text-5xl">←</span>
           </div>

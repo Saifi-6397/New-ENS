@@ -3,7 +3,7 @@
   color: white;
   padding: 80px 0;
   overflow: hidden; /* Prevent horizontal scrollbar from marquee */
-  font-family: sans-serif;
+  font-family: 'Darker Grotesque', sans-serif;
 }
 
 .brand-container {
@@ -15,10 +15,11 @@
 
 .brand-title {
   font-size: 42px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 40px;
   text-align: center;
   letter-spacing: -0.5px;
+  font-family: 'Darker Grotesque', sans-serif;
 }
 
 /* Toggle Switch */

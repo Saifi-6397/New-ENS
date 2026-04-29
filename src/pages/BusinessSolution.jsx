@@ -78,7 +78,7 @@ const CountUp = ({ end, suffix, duration = 2000, startScroll, onComplete }) => {
     return (
         <h2
             className="text-[36px] md:text-[42px] font-bold leading-tight"
-            style={{ fontFamily: "'Inter', sans-serif" }}
+            style={{ fontFamily: "'Darker Grotesque', sans-serif" }}
         >
             {formattedCount}{suffix}
         </h2>
@@ -121,13 +121,13 @@ export default function AISection() {
             {/* Heading */}
             <h1 className="text-center">
                 <span className="text-[40px] md:text-[48px] lg:text-[54px] font-bold tracking-tight"
-                    style={{ fontFamily: "'Inter', sans-serif" }}>
+                    style={{ fontFamily: "'Darker Grotesque', sans-serif" }}>
                     Build Smarter Business with 
                 </span>
             </h1>
             <h1 className="text-center mb-14">
                 <span className="text-[40px] md:text-[48px] lg:text-[54px] font-bold tracking-tight"
-                    style={{ fontFamily: "'Inter', sans-serif" }}>
+                    style={{ fontFamily: "'Darker Grotesque', sans-serif" }}>
                     AI-Powered Solutions
                 </span>
             </h1>
@@ -153,7 +153,7 @@ export default function AISection() {
                                 {/* Title */}
                                 <h2
                                     className="text-[24px] font-bold mb-4 flex items-center gap-3"
-                                    style={{ fontFamily: "'Inter', sans-serif" }}
+                                    style={{ fontFamily: "'Darker Grotesque', sans-serif" }}
                                 >
                                     {card.icon}  {card.title} 
                                 </h2>
@@ -161,7 +161,7 @@ export default function AISection() {
                                 {/* Description */}
                                 <p
                                     className="text-[#9ca3af] text-[18px] leading-relaxed max-w-[600px]"
-                                    style={{ fontFamily: "'Inter', sans-serif" }}
+                                    style={{ fontFamily: "'Darker Grotesque', sans-serif", fontWeight: 500 }}
                                 >
                                     {card.desc}
                                 </p>
@@ -223,7 +223,7 @@ export default function AISection() {
                              />
                             <p
                                 className="text-[#9ca3af] text-base mt-2"
-                                style={{ fontFamily: "'Inter', sans-serif" }}
+                                style={{ fontFamily: "'Darker Grotesque', sans-serif", fontWeight: 500 }}
                             >
                                 {stat.label}
                             </p>

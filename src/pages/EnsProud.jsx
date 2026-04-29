@@ -59,8 +59,8 @@ export default function EnsPortfolio() {
       {/* HEADING */}
       <div className="text-center mb-20">
         <h2
-          className="text-[36px] md:text-[48px] lg:text-[54px] font-semibold tracking-tight"
-          style={{ fontFamily: "'Inter', sans-serif" }}
+          className="text-[36px] md:text-[48px] lg:text-[54px] font-bold tracking-tight"
+          style={{ fontFamily: "'Darker Grotesque', sans-serif" }}
         >
           Trusted by Brands. Proven by Results
         </h2>
@@ -132,8 +132,8 @@ function ProjectCard({ project }) {
         }`}
       >
         <h3
-          className="text-white text-xl md:text-[22px] font-semibold tracking-wide"
-          style={{ fontFamily: "'Inter', sans-serif" }}
+          className="text-white text-xl md:text-[22px] font-bold tracking-wide"
+          style={{ fontFamily: "'Darker Grotesque', sans-serif" }}
         >
           {project.title}
         </h3>
