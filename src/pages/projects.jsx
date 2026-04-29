@@ -123,12 +123,12 @@ export default function MoreProjects() {
             <div className="flex items-center justify-between">
 
                 {/* LEFT TEXT — animated count */}
-                <h3 className="text-3xl font-light">({count}) Completed Projects</h3>
+                <h3 className="text-3xl font-bold" style={{ fontFamily: "'Darker Grotesque', sans-serif" }}>({count}) Completed Projects</h3>
 
                 {/* RIGHT CONTENT */}
                 <div className="flex flex-col items-end gap-6 w-[50%]">
 
-                    <div className="text-4xl font-light flex items-center gap-4">
+                    <div className="text-4xl font-bold flex items-center gap-4" style={{ fontFamily: "'Darker Grotesque', sans-serif" }}>
                         MORE PROJECT
                         <span className="text-5xl">←</span>
                     </div>
