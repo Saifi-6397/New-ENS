@@ -5,7 +5,6 @@ import Rajnigandha from '../assets/Rajnigandha.png';
 import LiquidIV from '../assets/Liquid I.V.png';
 import Imagine from '../assets/Imagine.png';
 import women from '../assets/W 4 Women.png';
-import video from '../assets/videos/video1.mp4'
  
 const projects = [
   {
@@ -14,42 +13,42 @@ const projects = [
     tags: ["Design", "Development"],
     bgImage: ONiamge,
     // Sample video URL for hover effect
-    videoSrc: video
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439499/video2_uqgjgr.mp4"
   },
   {
     id: 2,
     title: "Liquid I.V.",
     tags: ["Design", "Development"],
     bgImage: LiquidIV,
-    videoSrc: video
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439577/video5_nvv2g7.mp4"
   },
   {
     id: 3,
     title: "Bloom",
     tags: ["Design"],
     bgImage: LAKME,
-    videoSrc: video
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439027/video3_h2zbho.mp4"
   },
   {
     id: 4,
     title: "Walks Paris",
     tags: ["Design", "Branding"],
     bgImage: Imagine,
-    videoSrc: video
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439042/video4_kfqle0.mp4"
   },
   {
     id: 5,
     title: "Rajnigandha",
     tags: ["Design", "Development"],
     bgImage: Rajnigandha,
-    videoSrc: video
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439037/video1_ziq338.mp4"
   },
   {
     id: 6,
     title: "Mac for students",
     tags: ["Development"],
     bgImage: women,
-    videoSrc: video
+    videoSrc: "https://res.cloudinary.com/dxsfedylh/video/upload/v1777439069/video6_goxnva.mp4"
   }
 ];
  

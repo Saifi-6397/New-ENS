@@ -210,8 +210,8 @@
   position: absolute;
   z-index: 2;
   right: 4%;
-  bottom: 20%;
-  max-width: 35%;
+  bottom: 18%;
+  max-width: 33%;
   max-height: 85%;
   object-fit: contain;
   filter: drop-shadow(-15px 25px 45px rgba(0, 0, 0, 0.4));
